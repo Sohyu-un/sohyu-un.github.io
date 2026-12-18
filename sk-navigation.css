@@ -87,8 +87,6 @@
     -webkit-backdrop-filter: none;
   }
   .header.project-page-header.sk-site-header::before { content: none; }
-  :is(.device > .head, .case-study:not(.about-page) .sk-site-header, .project-page-header.sk-site-header)
-    .sk-navigation a:is([href="#about"], [href="index.html#about"]) { display: none; }
   .sk-site-header.is-hidden-on-scroll:not(.is-menu-open):not(:has(:focus-visible)) {
     transform: none;
     opacity: 1;

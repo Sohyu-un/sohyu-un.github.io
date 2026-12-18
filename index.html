@@ -37,7 +37,7 @@
   </noscript>
   <link rel="stylesheet" href="uni-thumb.css?v=bdd326ae" />
   <script src="uni-thumb.js?v=f939083c" defer></script>
-  <link rel="stylesheet" href="sk-navigation.css?v=bca7a794" />
+  <link rel="stylesheet" href="sk-navigation.css?v=6ec0dd73" />
   <script src="site-header.js?v=16a94a0b" defer></script>
   <script src="analytics.js?v=14353de2" defer></script>
   <link rel="stylesheet" href="spotlight-cursor.css?v=78800fff" />
@@ -3212,7 +3212,7 @@
   <div class="w-nav head mono" id="wNav"><a class="sk-brand" href="#top"
       aria-label="Selena Kim — homepage">Selena Kim</a>
     <nav class="sk-navigation" aria-label="Primary navigation"><a href="#work" data-go="work">Work</a><a
-        href="#about" data-go="about">About</a><a href="#contact" data-go="contact">Contact</a><a
+        href="#about" data-go="about">About</a><a
         class="rsm" href="resume.html"><span>Resume</span><i
           aria-hidden="true"><b></b><b></b><b></b></i></a></nav>
   </div>
@@ -3226,8 +3226,7 @@
           <button class="sk-menu-toggle" type="button" aria-label="Menu" aria-expanded="false"
             aria-controls="primary-navigation"><span aria-hidden="true"></span></button>
           <nav id="primary-navigation" class="sk-navigation" aria-label="Primary navigation"><a href="#work"
-              id="navWork">Work</a><a href="#about" id="navAbout">About</a><a href="#contact"
-              id="navContact">Contact</a><a class="rsm" href="resume.html"><span>Resume</span><i
+              id="navWork">Work</a><a href="#about" id="navAbout">About</a><a class="rsm" href="resume.html"><span>Resume</span><i
                 aria-hidden="true"><b></b><b></b><b></b></i></a></nav>
 
         </div>
@@ -3992,8 +3991,7 @@
         if (dir) stepDir(dir, e);
       });
       document.getElementById('navWork').addEventListener('click', e => { e.preventDefault(); if (!wide()) { goTo(0); return; } jumpTo(EX + (CH_END - EX) * .5 / WORK.length); });
-      document.getElementById('navAbout').addEventListener('click', e => { if (!wide()) return; e.preventDefault(); jumpTo((ZEND + AS) / 2); });
-      document.getElementById('navContact').addEventListener('click', e => { e.preventDefault(); if (!wide()) { toContact(); return; } jumpTo(PCT); });
+      document.getElementById('navAbout').addEventListener('click', e => { if (!wide()) return; e.preventDefault(); jumpTo(PCT); });
       const toContact = () => {
         if (wide()) jumpTo(PCT);
         else document.getElementById('about').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
@@ -4603,7 +4601,7 @@
         } else if (location.hash === '#contact') {
           toContact();
         } else if (location.hash === '#about') {
-          jumpTo((ZEND + AS) / 2);
+          toContact();
         }
       }
       if (showLoader) {
