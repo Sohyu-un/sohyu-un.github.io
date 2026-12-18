@@ -1,6 +1,6 @@
 (() => {
   const measurementId = 'G-BMHF5M8ZWP';
-  const portfolioUrl = new URL('https://sohyu-un.github.io/portfolio/');
+  const portfolioUrl = new URL('https://sohyu-un.github.io/');
   if (location.origin !== portfolioUrl.origin || !location.pathname.startsWith(portfolioUrl.pathname)) return;
 
   window.dataLayer = window.dataLayer || [];
