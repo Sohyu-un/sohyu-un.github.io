@@ -39,7 +39,7 @@
   <script src="uni-thumb.js?v=f939083c" defer></script>
   <link rel="stylesheet" href="sk-navigation.css?v=6ec0dd73" />
   <script src="site-header.js?v=16a94a0b" defer></script>
-  <script src="analytics.js?v=14353de2" defer></script>
+  <script src="analytics.js?v=1735ed6a" defer></script>
   <link rel="stylesheet" href="spotlight-cursor.css?v=78800fff" />
   <script src="spotlight-cursor.js?v=db968161" defer></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5/400.css" />
@@ -2229,7 +2229,7 @@
 
     /* ---------- About: SELENA screen, hologram walk and card collection ---------- */
     html.dk, html.dk body { background: #0A0B0B; }
-    #tet2 { transform-origin: 0 0; z-index: 4; }
+    #tet2 { transform-origin: 0 0; z-index: 4; pointer-events: none; }   /* decoration only: once faded out it must not swallow clicks on the Contact screen */
     .contact.about .pg0 .hint { display: none; }
     .contact.about .cscr::before { opacity: 0 !important; }   /* no TV lines over the level: the card has to read clearly */
     .wld { position: absolute; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; isolation: isolate; --floor: 18%; }
