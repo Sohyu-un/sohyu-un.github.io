@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cisco Webex case study — redesigning Webex for real-time communication across languages." />
+  <title>Cisco Webex — Selena (Sohyun) Kim</title>
+  <link rel="icon" href="img/blank-tab-icon.png" type="image/png" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="artipio-new.js?v=6ba22f78"></script>
+  <script src="edge-warning.js?v=29757333" defer></script>
+  <link rel="stylesheet" href="newstyle.css?v=49958540" />
+  <script src="site-header.js?v=16a94a0b" defer></script>
+  <link rel="stylesheet" href="case-study.css?v=8bc5e1e2" />
+  <link rel="stylesheet" href="heading-fade.css?v=8e9e9b8e" />
+  <script src="heading-fade.js?v=5d5453a8"></script>
+  <link rel="stylesheet" href="spotlight-cursor.css?v=78800fff" />
+  <script src="spotlight-cursor.js?v=db968161" defer></script>
+  <script src="analytics.js?v=1735ed6a" defer></script>
+  <link rel="stylesheet" href="sk-navigation.css?v=6ec0dd73" />
+  <link rel="stylesheet" href="webex.css?v=58087bdb" />
+</head>
+
+<body class="case-study" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header container sk-site-header">
+    <a class="brand sk-brand" href="index.html#top" aria-label="Selena Kim — homepage">Selena Kim</a>
+    <button class="sk-menu-toggle" type="button" aria-label="Menu" aria-expanded="false"
+      aria-controls="primary-navigation"><span aria-hidden="true"></span></button>
+    <nav id="primary-navigation" class="sk-navigation" aria-label="Primary navigation">
+      <a href="index.html#work" aria-current="location">Work</a>
+      <a href="index.html#about">About</a>
+      <a class="rsm" href="resume.html"><span>Resume</span><i aria-hidden="true"><b></b><b></b><b></b></i></a>
+    </nav>
+  </header>
+
+  <main id="main" class="cs-main">
+
+    <!-- HERO -->
+    <section class="cs-hero" aria-labelledby="cs-title">
+      <div class="cs-hero-placeholder wx-hero" aria-hidden="true">
+        <div class="wx-hero-glow"></div>
+        <div class="wx-mac">
+          <div class="wx-mac-lid">
+            <div class="wx-hstage">
+              <img class="wx-hero-main" src="assets/webex/hero-voice.jpg" width="1800" height="1121" alt="" />
+              <div class="wx-vtile" style="--x:48.6;--y:44;--w:657.9;--h:370">
+                <video src="proto/src/assets/meeting/face-1.mp4" poster="assets/webex/face-1.jpg" muted loop playsinline preload="metadata"></video>
+                <div class="wx-hv-name"><span class="wx-hv-bars"><i></i><i></i><i></i><i></i></span></div>
+              </div>
+              <div class="wx-vtile" style="--x:709.5;--y:44;--w:657.9;--h:370">
+                <video src="proto/src/assets/meeting/face-2.mp4" poster="assets/webex/face-2.jpg" muted loop playsinline preload="metadata"></video>
+                <div class="wx-hv-name"><span class="wx-hv-bars"><i></i><i></i><i></i><i></i></span></div>
+              </div>
+              <div class="wx-vtile" style="--x:379;--y:417;--w:657.9;--h:370">
+                <video src="proto/src/assets/meeting/face-3.mp4" poster="assets/webex/face-3.jpg" muted loop playsinline preload="metadata"></video>
+                <div class="wx-hv-name"><span class="wx-hv-bars"><i></i><i></i><i></i><i></i></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="wx-mac-base"></div>
+        </div>
+        <div class="wx-bubbles"></div>
+      </div>
+      <div class="cs-hero-copy container cs-scroll-reveal">
+        <p class="cs-eyebrow label label-mixed-case accent">Case Study · Cisco Sponsored</p>
+        <h1 class="cs-title" id="cs-title" data-heading-blur>Redesigning Webex for meetings across languages.</h1>
+      </div>
+    </section>
+
+    <!-- SUMMARY -->
+    <section class="cs-section cs-summary container" aria-labelledby="cs-summary-title">
+      <h2 class="visually-hidden" id="cs-summary-title">Summary</h2>
+      <div class="cs-overview">
+        <div class="cs-overview-intro wx-intro cs-scroll-reveal">
+          <div class="cs-project-logo wx-logo"><img src="assets/webex/webex-mark.png" width="354" height="354" alt="Webex" /></div>
+          <div class="cs-overview-copy">
+            <h3>From research to a tested Webex prototype.</h3>
+            <p class="secondary">A Cisco-sponsored team of four studying <strong>live multilingual meetings</strong>. I <strong>led the observation study</strong>, co-designed the wireframes, and <strong>built the web prototype</strong>.</p>
+          </div>
+        </div>
+        <figure class="wx-hub" aria-label="Research behind this project">
+          <div class="wx-hub-core">
+            <b>Research</b>
+          </div>
+          <div class="wx-hub-row">
+            <article class="wx-hub-node">
+              <p class="label secondary">OBSERVATION</p>
+              <p class="wx-hub-num"><b data-count="83">83</b> transitions</p>
+              <div class="wx-dots-grid" data-n="83" aria-hidden="true"></div>
+              <p class="wx-hub-note">Timed in a live meeting</p>
+            </article>
+            <article class="wx-hub-node">
+              <p class="label secondary">SURVEY</p>
+              <p class="wx-hub-num"><b data-count="38">38</b> responses</p>
+              <div class="wx-dots-grid" data-n="38" aria-hidden="true"></div>
+              <p class="wx-hub-note">Checked how widely it held</p>
+            </article>
+            <article class="wx-hub-node">
+              <p class="label secondary">USER TESTING</p>
+              <p class="wx-hub-num"><b data-count="8">8</b> participants</p>
+              <div class="wx-dots-grid is-big" data-n="8" data-hi="4" aria-hidden="true"></div>
+              <p class="wx-hub-note"><i class="wx-key"></i>4 experts · 4 users tried the prototype</p>
+            </article>
+          </div>
+        </figure>
+      </div>
+      <dl class="cs-metadata">
+        <div>
+          <dt>Duration</dt>
+          <dd>Sep – Dec 2026</dd>
+        </div>
+        <div>
+          <dt>Team</dt>
+          <dd>Team HACKS (4)</dd>
+        </div>
+        <div>
+          <dt>Tool</dt>
+          <dd>Figma, FigJam, Codex, UserTesting</dd>
+        </div>
+        <div>
+          <dt>Structure</dt>
+          <dd>Web prototype (Desktop)</dd>
+        </div>
+        <div>
+          <dt>Category</dt>
+          <dd>AI translation · Collaboration</dd>
+        </div>
+      </dl>
+      <div class="cs-divider" aria-hidden="true"></div>
+    </section>
+
+    <nav class="wx-jump container" aria-label="Sections of this case study">
+      <a href="#wx-research"><span>Research</span></a>
+      <a href="#wx-c"><span>AI voice</span></a>
+      <a href="#wx-a"><span>Captions</span></a>
+      <a href="#wx-b"><span>Catch up</span></a>
+      <a href="#wx-process"><span>Build</span></a>
+      <a href="#wx-testing"><span>Testing</span></a>
+      <a href="#wx-learned"><span>Learnings</span></a>
+    </nav>
+
+    <!-- RESEARCH -->
+    <section class="cs-section container" id="wx-research" aria-labelledby="wx-research-title">
+      <header class="cs-topic-header cs-scroll-reveal">
+        <p class="label accent">01 / RESEARCH</p>
+        <h2 id="wx-research-title">What each method found</h2>
+        <p class="secondary">We watched a live meeting, interviewed professionals, compared four platforms, and ran a survey.</p>
+      </header>
+      <div class="wx-methods">
+        <article class="wx-method cs-scroll-reveal">
+          <svg class="wx-micon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <p class="label secondary">01 / OBSERVATION</p>
+          <h3>Replies lagged after language switches</h3>
+          <p class="secondary">83 turns timed in a live meeting.</p>
+        </article>
+        <article class="wx-method cs-scroll-reveal">
+          <svg class="wx-micon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+          <p class="label secondary">02 / INTERVIEWS</p>
+          <h3>Eyes stayed on captions, not on people</h3>
+          <p class="secondary">7 professionals interviewed.</p>
+        </article>
+        <article class="wx-method cs-scroll-reveal">
+          <svg class="wx-micon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
+          <p class="label secondary">03 / COMPETITOR ANALYSIS</p>
+          <h3>Language tools were hard to find</h3>
+          <p class="secondary">Webex, Zoom, Teams, and Meet compared.</p>
+        </article>
+        <article class="wx-method cs-scroll-reveal">
+          <svg class="wx-micon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V6M19 20v-4"/></svg>
+          <p class="label secondary">04 / SURVEY</p>
+          <h3>Non-native speakers spoke less</h3>
+          <p class="secondary">38 respondents.</p>
+        </article>
+      </div>
+
+      <header class="cs-topic-header wx-finding cs-scroll-reveal" id="wx-problem">
+        <p class="label accent">FINDINGS</p>
+        <h3 data-heading-blur>Even with translation, meetings felt slower</h3>
+        <p class="secondary">Three reasons why.</p>
+      </header>
+      <div class="wx-problems">
+        <article class="wx-prob cs-scroll-reveal">
+          <div class="wx-prob-text">
+            <p class="label secondary">REASON 1</p>
+            <h3>Reading captions slowed replies</h3>
+            <p class="secondary">Eyes stayed on captions, not people.</p>
+            <p class="label secondary">Observation · Interviews</p>
+          </div>
+          <figure class="wx-gapchart" role="img"
+          aria-label="Average response gap: 4.46 seconds in our observed multilingual meeting versus about 0.49 seconds in published same-language Zoom data">
+            <p class="label secondary wx-src">01 / OBSERVATION</p>
+            <div class="wx-gap-row">
+            <p class="label secondary">Published Zoom mean (same language)</p>
+            <div class="wx-gap-track"><i style="--s:0.49"></i></div>
+            <b>0.49s</b>
+            </div>
+            <div class="wx-gap-row is-ours">
+            <p class="label accent">Our observed multilingual meeting</p>
+            <div class="wx-gap-track"><i style="--s:4.46"></i></div>
+            <b>4.46s</b>
+            </div>
+            <div class="wx-gap-axis" aria-hidden="true"><span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span><span>5s</span></div>
+            <figcaption class="secondary">0.49s is derived from the 3.97-second difference. Published mean: Boland et al.,
+            2022.</figcaption>
+        </figure>
+        </article>
+        <article class="wx-prob cs-scroll-reveal">
+          <div class="wx-prob-text">
+            <p class="label secondary">REASON 2</p>
+            <h3>Understanding took extra effort</h3>
+            <p class="secondary">Unclear translations led to repeat questions.</p>
+            <p class="label secondary">Survey · Observation · Interviews</p>
+          </div>
+          <figure class="wx-stat">
+            <p class="label secondary wx-src">04 / SURVEY</p>
+            <b>83%</b>
+            <figcaption class="secondary">of non-native or limited-proficiency respondents rated their extra mental effort 4 or 5 out of 5.</figcaption>
+          </figure>
+        </article>
+        <article class="wx-prob cs-scroll-reveal">
+          <div class="wx-prob-text">
+            <p class="label secondary">REASON 3</p>
+            <h3>People shared less in a second language</h3>
+            <p class="secondary">Support existed but was scattered and little used.</p>
+            <p class="label secondary">Survey · Competitor analysis</p>
+          </div>
+          <figure class="wx-bars" role="img"
+          aria-label="Staying silent: 68.8% non-native versus 23.1% native or bilingual. Hesitating to interrupt or ask: 56.2% versus 46.2%.">
+          <p class="label secondary wx-src">04 / SURVEY</p>
+          <div class="wx-legend"><span class="is-a">Non-native (n=16)</span><span class="is-b">Native / Bilingual (n=13)</span></div>
+          <div class="wx-bar-group">
+            <p class="label secondary">Staying silent / reduced participation</p>
+            <div class="wx-bar is-a"><i style="--v:68.8"></i><b>68.8%</b></div>
+            <div class="wx-bar is-b"><i style="--v:23.1"></i><b>23.1%</b></div>
+          </div>
+          <div class="wx-bar-group">
+            <p class="label secondary">Hesitating to interrupt or ask for clarification</p>
+            <div class="wx-bar is-a"><i style="--v:56.2"></i><b>56.2%</b></div>
+            <div class="wx-bar is-b"><i style="--v:46.2"></i><b>46.2%</b></div>
+          </div>
+        </figure>
+        </article>
+      </div>
+
+      <blockquote class="wx-hmw cs-scroll-reveal">
+        <p class="label accent">HOW MIGHT WE</p>
+        <p>How might we make <mark>real-time meetings across languages</mark> work for <mark>everyone</mark>?</p>
+      </blockquote>
+    </section>
+
+    <!-- FEATURE 01 -->
+    <section class="cs-section container wx-scene" id="wx-c" aria-labelledby="wx-c-title">
+      <div class="cs-divider" aria-hidden="true"></div>
+      <header class="wx-scene-head cs-scroll-reveal">
+        <p class="label accent">FEATURE 01 · AI VOICE</p>
+        <h2 id="wx-c-title" data-heading-blur>Speak and listen through AI voice</h2>
+        <blockquote class="wx-evidence"><p>“I had to stare so hard at the live captions that it didn’t even feel like I was having a conversation with a human.”</p><cite>Interview participant</cite></blockquote>
+        <p class="secondary wx-why">Listening instead of reading keeps attention on people, not text. An interviewee with ADHD preferred tools that work this way over continuous reading.</p>
+      </header>
+      <div class="wx-scene-body wx-flow-c">
+        <figure class="wx-annot cs-scroll-reveal">
+          <div class="wx-annot-frame wx-proto"><iframe src="proto/index.html?demo=c" title="Webex prototype: requesting speech translation, waiting for the host, starting it, and the translation badge on whoever is speaking" loading="lazy" tabindex="-1" width="1416" height="882"></iframe></div>
+        </figure>
+        <ol class="wx-annot-notes wx-csteps" aria-label="Speech translation steps">
+          <li><button type="button" class="wx-step is-on" data-step="1" aria-pressed="true" disabled tabindex="-1"><span class="wx-step-w">Request</span></button></li>
+          <li><button type="button" class="wx-step" data-step="2" aria-pressed="false" disabled tabindex="-1"><span class="wx-step-w">Pending</span></button></li>
+          <li><button type="button" class="wx-step" data-step="3" aria-pressed="false" disabled tabindex="-1"><span class="wx-step-w">Approved</span></button></li>
+          <li><button type="button" class="wx-step" data-step="4" aria-pressed="false" disabled tabindex="-1"><span class="wx-step-w">Listen in</span></button></li>
+          <li><button type="button" class="wx-step" data-step="5" aria-pressed="false" disabled tabindex="-1"><span class="wx-step-w">Translating</span></button></li>
+        </ol>
+      </div>
+          <div class="wx-on">
+        <p class="label accent">HOW IT TURNS ON</p>
+        <div class="wx-hf">
+          <div class="wx-hf-shots is-top"><figure data-from="host"><img src="assets/webex/prompt-host.webp" alt="Host-only prompt: Multiple languages detected, with Not now and Start Translation" loading="lazy"></figure></div>
+          <ol class="wx-hf-nodes">
+            <li><b>Translation is needed</b><span>Multiple languages, or an anonymous ask</span></li>
+            <li data-to="host"><b>Only the host is notified</b><span>No one sees who asked</span></li>
+            <li data-to="all"><b>Host turns it on</b><span>Everyone decides for themselves</span></li>
+            <li><b>Each person sets their own</b><span>Language and voice stay private</span></li>
+          </ol>
+          <div class="wx-hf-shots is-bottom"><figure data-from="all"><img src="assets/webex/prompt-all.webp" alt="Participant prompt: Speech translation is now available, with Not now and Enable translation" loading="lazy"></figure></div>
+          <svg class="wx-hf-lines" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 02 -->
+    <section class="cs-section container wx-scene" id="wx-a" aria-labelledby="wx-a-title">
+      <div class="cs-divider" aria-hidden="true"></div>
+      <header class="wx-scene-head cs-scroll-reveal">
+        <p class="label accent">FEATURE 02 · CAPTION SETTINGS</p>
+        <h2 id="wx-a-title" data-heading-blur>Captions that stay out of the way</h2>
+        <p class="secondary wx-why">In wireframe feedback, bottom captions covered slides and faces.</p>
+      </header>
+      <div class="wx-scene-body wx-flow-c">
+        <figure class="wx-annot cs-scroll-reveal">
+          <div class="wx-annot-frame wx-proto"><iframe src="proto/index.html?demo=a" title="Webex prototype: opening caption settings, changing text size, theme, and caption position" loading="lazy" tabindex="-1" width="1416" height="882"></iframe></div>
+        </figure>
+        <ol class="wx-annot-notes wx-csteps" aria-label="Caption settings">
+          <li><button type="button" class="wx-step is-on" data-step="1" aria-pressed="true" disabled tabindex="-1"><span class="wx-step-w">Caption position</span></button></li>
+          <li><button type="button" class="wx-step" data-step="2" aria-pressed="false" disabled tabindex="-1"><span class="wx-step-w">Text size</span></button></li>
+          <li><button type="button" class="wx-step" data-step="3" aria-pressed="false" disabled tabindex="-1"><span class="wx-step-w">Theme</span></button></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FEATURE 03 -->
+    <section class="cs-section container wx-scene" id="wx-b" aria-labelledby="wx-b-title">
+      <div class="cs-divider" aria-hidden="true"></div>
+      <header class="wx-scene-head cs-scroll-reveal">
+        <p class="label accent">FEATURE 03 · CAPTION HISTORY</p>
+        <h2 id="wx-b-title" data-heading-blur>Catch up without interrupting</h2>
+        <blockquote class="wx-evidence"><p>“Had to keep eyes glued to live captions to not miss anything.”</p><cite>Interview participant</cite></blockquote>
+        <p class="secondary wx-why">Unclear translations led to “Please say that again.”</p>
+      </header>
+      <div class="wx-scene-body wx-flow-c">
+        <figure class="wx-annot cs-scroll-reveal">
+          <div class="wx-annot-frame wx-proto"><iframe src="proto/index.html?demo=b" title="Webex prototype: opening Full Transcription from the caption menu, refreshing the overview, and hovering a line to see its original language" loading="lazy" tabindex="-1" width="1416" height="882"></iframe></div>
+        </figure>
+        <ol class="wx-annot-notes wx-csteps" aria-label="Caption history">
+          <li><button type="button" class="wx-step is-on" data-step="1" aria-pressed="true" disabled tabindex="-1"><span class="wx-step-w">Full Transcription</span></button></li>
+          <li><button type="button" class="wx-step" data-step="2" aria-pressed="false" disabled tabindex="-1"><span class="wx-step-w">Overview</span></button></li>
+          <li><button type="button" class="wx-step" data-step="3" aria-pressed="false" disabled tabindex="-1"><span class="wx-step-w">Original language</span></button></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="cs-section cs-development wx-proc" id="wx-process" aria-labelledby="wx-process-title">
+      <div class="container"><div class="cs-divider" aria-hidden="true"></div></div>
+      <header class="cs-development-header container cs-scroll-reveal">
+        <p class="label accent">02 / BUILD</p>
+        <h2 id="wx-process-title">From sketches to wireframes</h2>
+      </header>
+      <div class="cs-development-carousel" role="region" aria-roledescription="carousel" aria-label="Design process">
+        <div class="cs-development-track" tabindex="0" aria-label="Process slides. Use left and right arrow keys to navigate.">
+          <article class="cs-development-slide" role="group" aria-roledescription="slide" aria-label="Crazy Eights" id="wx-proc-1">
+            <div class="cs-development-image wx-proc-photo"><img src="assets/webex/process/crazy8.webp" width="1002" height="963" alt="Crazy Eights sketches spread across a table" loading="lazy" /></div>
+            <h3>Crazy Eights</h3>
+            <p class="secondary">We sketched many directions fast before choosing what to develop.</p>
+          </article>
+          <article class="cs-development-slide" role="group" aria-roledescription="slide" aria-label="Sketches" id="wx-proc-2">
+            <div class="cs-development-image wx-proc-grid"><img src="assets/webex/process/sketch-1.webp" width="930" height="542" alt="Sketch: movable captions with lower opacity" loading="lazy" /><img src="assets/webex/process/sketch-2.webp" width="906" height="534" alt="Sketch: caption accuracy check" loading="lazy" /><img src="assets/webex/process/sketch-3.webp" width="908" height="534" alt="Sketch: AI workspace with summary" loading="lazy" /><img src="assets/webex/process/sketch-4.webp" width="844" height="534" alt="Sketch: accuracy panel with processing state" loading="lazy" /></div>
+            <h3>Sketches</h3>
+            <p class="secondary">Feedback from 3 participants: drop accuracy scores, make captions adjustable.</p>
+          </article>
+          <article class="cs-development-slide" role="group" aria-roledescription="slide" aria-label="Wireframes" id="wx-proc-3">
+            <div class="cs-development-image wx-proc-grid is-wf"><img src="assets/webex/process/wf-a.webp" width="676" height="441" alt="Wireframe: caption language before joining" loading="lazy" /><img src="assets/webex/process/wf-b.webp" width="688" height="429" alt="Wireframe: caption settings" loading="lazy" /><img src="assets/webex/process/wf-c.webp" width="688" height="429" alt="Wireframe: caption history" loading="lazy" /><img src="assets/webex/process/wf-d.webp" width="798" height="518" alt="Wireframe: speech translation settings" loading="lazy" /></div>
+            <h3>Wireframes</h3>
+            <p class="secondary">Feedback from 5 participants: bottom captions covered slides and faces.</p>
+          </article>
+        </div>
+        <div class="cs-development-controls" aria-label="Carousel navigation">
+          <button class="cs-development-prev" type="button" aria-label="Previous slide" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          <div class="cs-development-progress"><button type="button" aria-label="Show Crazy Eights" aria-controls="wx-proc-1" aria-current="true"></button><button type="button" aria-label="Show Sketches" aria-controls="wx-proc-2"></button><button type="button" aria-label="Show Wireframes" aria-controls="wx-proc-3"></button></div>
+          <button class="cs-development-next" type="button" aria-label="Next slide"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        </div>
+        <p class="sr-only cs-development-status" aria-live="polite" aria-atomic="true">Crazy Eights</p>
+      </div>
+    </section>
+
+    <!-- BUILD -->
+    <section class="cs-section container wx-build" id="wx-build" aria-labelledby="wx-build-title">
+      <div class="wx-split">
+        <header class="cs-scroll-reveal">
+          <h2 id="wx-build-title">From Figma to a web prototype</h2>
+          <p class="secondary">I connected our Figma screens to Codex through Figma MCP, then refined it in the browser for unmoderated testing.</p>
+          <ol class="wx-pipe" aria-label="Build pipeline">
+            <li><span class="label secondary">01</span>Figma · Momentum</li>
+            <li><span class="label secondary">02</span>Codex via Figma MCP</li>
+            <li><span class="label secondary">03</span>GitHub Pages</li>
+            <li><span class="label secondary">04</span>UserTesting</li>
+          </ol>
+          <a class="wx-live" href="https://sohyu-un.github.io/Webex_UT/" target="_blank" rel="noopener">View live prototype <span aria-hidden="true">↗</span></a>
+        </header>
+        <figure class="wx-shot cs-scroll-reveal">
+          <img src="assets/webex/design-system.jpg" width="1600" height="1106" loading="lazy"
+            alt="Figma design foundations and components from the Momentum Design System" />
+          <figcaption><span class="label secondary">FIGMA</span>Foundations and components used to build the
+            prototype</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- USER TESTING -->
+    <section class="cs-section container" id="wx-testing" aria-labelledby="wx-testing-title">
+      <div class="cs-divider" aria-hidden="true"></div>
+      <header class="cs-topic-header cs-scroll-reveal">
+        <p class="label accent">03 / USER TESTING</p>
+        <h2 id="wx-testing-title" data-heading-blur>What testing showed</h2>
+        <p class="secondary">4 experts, 4 users.</p>
+      </header>
+      <div class="wx-ut">
+        <div class="wx-ut-row cs-scroll-reveal">
+          <h3>AI voice</h3>
+          <div><p class="label accent">RESULT</p><p>The source-language badge was clear. “…it’s helpful to know what the original language is.” P1</p></div>
+          <div><p class="label secondary">NEXT STEP</p><p>Request, approval, and active audio looked alike. Make the three states distinct.</p></div>
+        </div>
+        <div class="wx-ut-row cs-scroll-reveal">
+          <h3>Caption settings</h3>
+          <div><p class="label accent">RESULT</p><p>All 4 users changed size and position. “Pretty intuitive.” P2</p></div>
+          <div><p class="label secondary">NEXT STEP</p><p>Similar ••• menus hid the controls. Label “Caption settings” and keep a CC button.</p></div>
+        </div>
+        <div class="wx-ut-row cs-scroll-reveal">
+          <h3>Caption history</h3>
+          <div><p class="label accent">RESULT</p><p>All 4 found the missed deadline by scrolling, but none opened Caption History.</p></div>
+          <div><p class="label secondary">NEXT STEP</p><p>Add “View history” in live captions and label both languages.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAKEAWAYS -->
+    <section class="cs-section container" id="wx-learned" aria-labelledby="cs-takeaways-title">
+      <div class="cs-divider" aria-hidden="true"></div>
+      <header class="cs-topic-header">
+        <p class="label accent">REFLECTION / KEY TAKEAWAYS</p>
+        <h2 id="cs-takeaways-title">What I Learned</h2>
+        <p class="secondary">Lessons from a semester with Cisco Webex.</p>
+      </header>
+      <ol class="cs-takeaways" role="list">
+        <li>
+          <span class="label accent" aria-hidden="true">01</span>
+          <div>
+            <h3 class="cs-subheading">Measure engagement, not only accuracy</h3>
+            <p class="secondary">Accurate translation can still slow a conversation down.</p>
+          </div>
+        </li>
+        <li>
+          <span class="label accent" aria-hidden="true">02</span>
+          <div>
+            <h3 class="cs-subheading">Privacy shapes whether people use support</h3>
+            <p class="secondary">People avoided features that showed they needed help.</p>
+          </div>
+        </li>
+        <li>
+          <span class="label accent" aria-hidden="true">03</span>
+          <div>
+            <h3 class="cs-subheading">Test interactive states earlier</h3>
+            <p class="secondary">Static screens hid problems with pending and active states.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+
+    <footer id="contact" class="site-footer container">
+      <div class="contact-invitation">
+        <div class="invitation-copy">
+          <p class="label secondary">HAVE SOMETHING IN MIND?</p>
+          <h2>Let’s make it intuitive.</h2>
+        </div>
+        <a class="contact-button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=skim3818%40gatech.edu"
+          target="_blank" rel="noopener noreferrer"
+          aria-label="Email skim3818@gatech.edu in Gmail (opens in a new tab)">Get in touch <span
+            aria-hidden="true">↗&#xFE0E;</span></a>
+      </div>
+      <div class="footer-bottom label">
+        <p class="secondary">© 2026 Selena Sohyun Kim. Designed and developed by me with assistance from OpenAI Codex.
+        </p><a href="#top">Back to top
+          <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+  </main>
+  <script src="artipio-development.js?v=ab07e5a4" defer></script>
+  <script src="webex.js?v=2a842093" defer></script>
+</body>
+
+</html>
