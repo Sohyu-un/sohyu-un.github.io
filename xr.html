@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Four AR and VR studies: a VR kitchen, an AR dance stage, an AR card, and a car configurator." />
+  <title>Spatial Studies — Selena (Sohyun) Kim</title>
+  <link rel="icon" href="img/blank-tab-icon.png" type="image/png" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="artipio-new.js?v=6ba22f78"></script>
+  <script src="edge-warning.js?v=29757333" defer></script>
+  <link rel="stylesheet" href="newstyle.css?v=49958540" />
+  <script src="site-header.js?v=16a94a0b" defer></script>
+  <link rel="stylesheet" href="case-study.css?v=8bc5e1e2" />
+  <link rel="stylesheet" href="heading-fade.css?v=8e9e9b8e" />
+  <script src="heading-fade.js?v=5d5453a8"></script>
+  <link rel="stylesheet" href="spotlight-cursor.css?v=78800fff" />
+  <script src="spotlight-cursor.js?v=db968161" defer></script>
+  <script src="analytics.js?v=1735ed6a" defer></script>
+  <link rel="stylesheet" href="sk-navigation.css?v=6ec0dd73" />
+  <link rel="stylesheet" href="webex.css?v=58087bdb" />
+  <link rel="stylesheet" href="xr.css?v=395fdaf7" />
+</head>
+
+<body class="case-study" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header container sk-site-header">
+    <a class="brand sk-brand" href="index.html#top" aria-label="Selena Kim — homepage">Selena Kim</a>
+    <button class="sk-menu-toggle" type="button" aria-label="Menu" aria-expanded="false"
+      aria-controls="primary-navigation"><span aria-hidden="true"></span></button>
+    <nav id="primary-navigation" class="sk-navigation" aria-label="Primary navigation">
+      <a href="index.html#work" aria-current="location">Work</a>
+      <a href="index.html#about">About</a>
+      <a class="rsm" href="resume.html"><span>Resume</span><i aria-hidden="true"><b></b><b></b><b></b></i></a>
+    </nav>
+  </header>
+
+  <main id="main" class="cs-main">
+    <section class="cs-hero" aria-labelledby="cs-title">
+      <div class="cs-hero-placeholder xr-hero"><img class="xr-back" src="assets/xr/h-kitchen.jpg" alt="" /><div class="xr-row"><a class="is-o1" href="#xr-kitchen"><img src="assets/xr/h-table.jpg" alt="Dining table with pizza and a taco in the VR kitchen" /></a><a class="is-i1" href="#xr-card"><img src="assets/xr/h-card.jpg" alt="Phoenix flying above a glowing AR card" /></a><a class="is-m" href="#xr-kitchen"><img src="assets/xr/h-kitchen.jpg" alt="Mint refrigerator standing open in the VR kitchen" /></a><a class="is-i2" href="#xr-stage"><img src="assets/xr/h-stage.jpg" alt="Dancer on the AR dance stage" /></a><a class="is-o2" href="#xr-car"><img src="assets/xr/h-car.jpg" alt="Teal Subaru 360 in a studio" /></a></div></div>
+      <div class="cs-hero-copy container cs-scroll-reveal">
+        <p class="cs-eyebrow label label-mixed-case accent">AR · VR · 3D printing</p>
+        <h1 class="cs-title" id="cs-title" data-heading-blur>Designing beyond the screen.</h1>
+      </div>
+    </section>
+
+    <section class="cs-section cs-summary container xr-sum" aria-labelledby="xr-sum">
+      <h2 class="visually-hidden" id="xr-sum">Summary</h2>
+      <p class="xr-lead">Four AR and VR studies from one semester at Georgia Tech.</p>
+      <dl class="cs-metadata">
+        <div><dt>Duration</dt><dd>Sep – Dec 2026</dd></div>
+        <div><dt>Course</dt><dd>Intro to Immersive Experiences (AR/VR)</dd></div>
+        <div><dt>Tool</dt><dd>Unity, Vuforia, Autodesk VRED, Varjo VR headset, 3D printing</dd></div>
+      </dl>
+    </section>
+
+    <nav class="wx-jump container" aria-label="Sections of this case study">
+      <a href="#xr-kitchen"><span>VR kitchen</span></a><a href="#xr-stage"><span>Dance stage</span></a><a href="#xr-card"><span>AR card</span></a><a href="#xr-car"><span>Subaru 360</span></a><a href="#xr-learned"><span>Learnings</span></a>
+    </nav>
+
+    <section class="cs-section container wx-scene" id="xr-kitchen" aria-labelledby="xr-kitchen-title">
+      <div class="cs-divider" aria-hidden="true"></div>
+      <header class="wx-scene-head cs-scroll-reveal">
+        <p class="label accent">STUDY 01 · VR KITCHEN</p>
+        <h2 id="xr-kitchen-title" data-heading-blur>A kitchen you can open and use</h2>
+        <p class="secondary wx-why">Touch the refrigerator and its door swings open. Point at the food to pick it up and carry it to the counter. A second person can follow along from a desktop view.</p>
+      </header>
+      <figure class="xr-fig is-wide"><video src="assets/xr/kitchen-full.mp4" poster="assets/xr/kitchen-poster.jpg" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="Full Retro Kitchen demo"></video><figcaption>Full demo, 52 seconds, no sound. A floating panel switches the chair, food, refrigerator color, and lighting.</figcaption></figure>
+      <div class="xr-pair"><figure class="xr-fig"><div class="xr-swap"><img src="assets/xr/door-closed.jpg" alt="The mint refrigerator, before and after its door opens" loading="lazy" /><img src="assets/xr/door-open.jpg" alt="" loading="lazy" /></div><div class="xr-bar"><figcaption>A touchpoint on the refrigerator opens the door.</figcaption><button type="button" data-a="Open door" data-b="Close door">Open door</button></div></figure><figure class="xr-fig"><div class="xr-swap"><img src="assets/xr/stock-full.jpg" alt="Inside the refrigerator, stocked or empty" loading="lazy" /><img src="assets/xr/stock-empty.jpg" alt="" loading="lazy" /></div><div class="xr-bar"><figcaption>The shelves switch between stocked and empty.</figcaption><button type="button" data-a="Empty shelves" data-b="Restock">Empty shelves</button></div></figure></div>
+    </section>
+
+    <section class="cs-section container wx-scene" id="xr-stage" aria-labelledby="xr-stage-title">
+      <div class="cs-divider" aria-hidden="true"></div>
+      <header class="wx-scene-head cs-scroll-reveal">
+        <p class="label accent">STUDY 02 · AR DANCE STAGE</p>
+        <h2 id="xr-stage-title" data-heading-blur>A real stage for a virtual dancer</h2>
+        <p class="secondary wx-why">I adapted an existing 3D model, printed it as a small stage, and put an image target on its floor. When the camera finds the target, a virtual stage and dancer appear on top of it. Four buttons each start a dance with its own music.</p>
+      </header>
+      <figure class="xr-fig is-wide"><img class="xr-low" src="assets/xr/ddr-main.jpg" width="1900" height="870" alt="A dancer mid-move on the virtual stage, with a pink glow and stars behind her" loading="lazy" /><figcaption>The dancer, stage, and sparkle effect in Unity.</figcaption></figure>
+      <div class="xr-pair"><figure class="xr-fig "><img src="assets/xr/ddr-unity.jpg" width="1400" height="875" alt="The stage in Unity with round Dance 1 to 4 buttons on both sides" loading="lazy" /><figcaption>First layout: numbered buttons on both sides.</figcaption></figure><figure class="xr-fig"><video src="assets/xr/ddr-demo.mp4" poster="assets/xr/ddr-poster.jpg" width="1270" height="712" controls muted playsinline preload="none" aria-label="Dance stage demo: four dances, the sparkle effect, and showing or hiding the dancer"></video><figcaption>Final layout: named dance buttons above the stage. No sound.</figcaption></figure></div>
+      <div class="xr-next">
+        <p class="label accent">HOW IT WORKS</p>
+        <p>The buttons sit on a Unity Canvas, so they stay fixed to the camera view. The stage and dancer stay anchored to the image target.</p>
+      </div>
+    </section>
+
+    <section class="cs-section container wx-scene" id="xr-card" aria-labelledby="xr-card-title">
+      <div class="cs-divider" aria-hidden="true"></div>
+      <header class="wx-scene-head cs-scroll-reveal">
+        <p class="label accent">STUDY 03 · FIRST EXPERIMENT</p>
+        <h2 id="xr-card-title" data-heading-blur>A card that summons a creature</h2>
+        <p class="secondary wx-why">Point the camera at a printed card and a phoenix rises from it. One key makes it fly, another shows or hides it.</p>
+      </header>
+      <div class="xr-pair"><figure class="xr-fig "><img src="assets/xr/card-unity.jpg" width="1400" height="875" alt="The Unity scene: a phoenix with raised wings above rings of light and a card" loading="lazy" /><figcaption>The scene in Unity.</figcaption></figure><figure class="xr-fig"><video src="assets/xr/card-demo.mp4" poster="assets/xr/card-poster.jpg" width="1256" height="700" controls muted loop playsinline preload="none" aria-label="A phoenix appears above the printed card, flies, then hides and returns"></video><figcaption>F toggles flight. Space shows or hides the bird. No sound.</figcaption></figure></div>
+      <div class="xr-next">
+        <p class="label accent">HOW IT WORKS</p>
+        <p>Vuforia tracks the printed card as an image target. The phoenix, light effect, and card text are placed above it in Unity.</p>
+      </div>
+    </section>
+
+    <section class="cs-section container wx-scene" id="xr-car" aria-labelledby="xr-car-title">
+      <div class="cs-divider" aria-hidden="true"></div>
+      <header class="wx-scene-head cs-scroll-reveal">
+        <p class="label accent">STUDY 04 · VR CONFIGURATOR</p>
+        <h2 id="xr-car-title" data-heading-blur>A car you can change from a floating menu</h2>
+        <p class="secondary wx-why">Point at the menu in VR to repaint the car, change its surroundings, switch on the headlights, or open the door.</p>
+      </header>
+      <div class="xr-pair"><figure class="xr-fig"><video src="assets/xr/car-demo.mp4" poster="assets/xr/car-poster.jpg" width="1280" height="720" controls muted playsinline preload="none" aria-label="Configurator demo: changing paint, surroundings, headlights, and the door from a floating menu"></video><figcaption>Paint, surroundings, headlights, and door, all from one menu. No sound.</figcaption></figure><figure class="xr-fig"><div class="xr-swap"><img src="assets/xr/car-closed.jpg" alt="A cream Subaru 360, with its door closed or open" loading="lazy" /><img src="assets/xr/car-open.jpg" alt="" loading="lazy" /></div><div class="xr-bar"><figcaption>The door swings open to show the interior.</figcaption><button type="button" data-a="Open door" data-b="Close door">Open door</button></div></figure></div>
+    </section>
+
+    <section class="cs-section container" id="xr-learned" aria-labelledby="xr-l">
+      <div class="cs-divider" aria-hidden="true"></div>
+      <header class="cs-topic-header"><p class="label accent">REFLECTION / KEY TAKEAWAYS</p><h2 id="xr-l">What I Learned</h2></header>
+      <ol class="cs-takeaways" role="list">
+        <li><span class="label accent" aria-hidden="true">01</span><div><h3 class="cs-subheading">Put the control close to what it changes</h3></div></li>
+        <li><span class="label accent" aria-hidden="true">02</span><div><h3 class="cs-subheading">Familiar objects need fewer instructions</h3></div></li>
+      </ol>
+      <header class="cs-topic-header xr-nexthead"><p class="label accent">SPRING 2027</p><h2>What’s Next</h2><p class="secondary">Three courses to take this further.</p></header>
+      <ul class="xr-steps">
+        <li><b>Advanced Immersive Experiences</b><p class="secondary">XR and 3D prototyping</p></li>
+        <li><b>Sensing Bodies</b><p class="secondary">Wearable computing</p></li>
+        <li><b>Interface Prototyping</b><p class="secondary">Physical and digital interfaces</p></li>
+      </ul>
+      <p class="secondary xr-credits">Interaction and scene setup by me. Phoenix model: “<a href="https://skfb.ly/6vLBp" target="_blank" rel="noopener">phoenix bird</a>” by NORBERTO-3D, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted for an AR scene. Card design: from Cardcaptor Sakura by CLAMP. Dancer model: “<a href="https://skfb.ly/pKIuu" target="_blank" rel="noopener">Sonic Runners - Amy Rose (Amitie)</a>” by MakasuX, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted for an AR scene. Dance stage model: “<a href="https://skfb.ly/6WPXX" target="_blank" rel="noopener">DDR-A Cabinet</a>” by AshleyR, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted for 3D printing and AR. Car model: Subaru 360 (1968) by geyges, Sketchfab, Free Standard license. Kitchen model: Post-Communist Kitchen (Mom’s Edition) VR by Pikas, Sketchfab. Food models: Free Hyper Casual Street Food Pack by Fruit Route Studio, Sketchfab. Materials and lighting environments: Autodesk VRED Asset Library. Refrigerator stickers: generated with ChatGPT. Hands and controllers in the home page thumbnail: AI-generated, added to a Retro Kitchen render.</p>
+    </section>
+
+    <footer id="contact" class="site-footer container">
+      <div class="contact-invitation">
+        <div class="invitation-copy">
+          <p class="label secondary">HAVE SOMETHING IN MIND?</p>
+          <h2>Let’s make it intuitive.</h2>
+        </div>
+        <a class="contact-button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=skim3818%40gatech.edu"
+          target="_blank" rel="noopener noreferrer"
+          aria-label="Email skim3818@gatech.edu in Gmail (opens in a new tab)">Get in touch <span
+            aria-hidden="true">↗&#xFE0E;</span></a>
+      </div>
+      <div class="footer-bottom label">
+        <p class="secondary">© 2026 Selena Sohyun Kim. Designed and developed by me with assistance from OpenAI Codex.
+        </p><a href="#top">Back to top
+          <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+  </main>
+  <script src="webex.js?v=2a842093" defer></script>
+  <script>
+    // Kitchen demo: plays silently while on screen; if the visitor pauses it, it stays paused.
+    (() => {
+      const v = document.querySelector('#xr-kitchen video');
+      if (!v || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let auto = false, stopped = false;
+      v.muted = true;
+      v.addEventListener('pause', () => { if (!auto && !v.ended) stopped = true; auto = false; });
+      v.addEventListener('play', () => { stopped = false; });
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { if (!stopped) v.play().catch(() => {}); }
+        else if (!v.paused) { auto = true; v.pause(); }
+      }, { threshold: 0.5 }).observe(v);
+    })();
+    document.querySelectorAll('.xr-bar button').forEach(b => b.addEventListener('click', () => {
+      const on = b.closest('.xr-fig').classList.toggle('is-b');
+      b.textContent = on ? b.dataset.b : b.dataset.a;
+    }));
+  </script>
+</body>
+
+</html>

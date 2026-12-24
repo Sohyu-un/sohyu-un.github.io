@@ -1331,6 +1331,16 @@
       will-change: transform;
     }
 
+    /* The specs move into the strip, leaving their original box over the work index. */
+    .top .full {
+      pointer-events: none;
+    }
+
+    .top .full .model,
+    .top .full .spec {
+      pointer-events: auto;
+    }
+
     .fly {
       will-change: transform, opacity;
       transform-origin: 0 0;
@@ -2753,7 +2763,19 @@
 
     @media (width > 640px) {
       .screen-wrap {
-        --stacked-image-cap: clamp(144px, calc(150svh - 740px), 544px);
+        --stacked-image-cap: clamp(144px, calc(160svh - 690px), 640px);
+      }
+    }
+
+    /* tablet (stacked card): a taller thumbnail in portrait, a tighter gap above the design-system button */
+    @media (width > 640px) {
+      @container project-card (width <=900px) {
+        .screen .term-ds { margin-top: 24px; }
+      }
+    }
+    @media (width > 640px) and (orientation: portrait) {
+      @container project-card (width <=900px) {
+        .screen .shot { aspect-ratio: 4 / 3; }
       }
     }
 
@@ -3249,8 +3271,8 @@
                     data-v="Apps, design systems, dashboards" data-s="Apps, systems"></span></div>
                 <div class="spec fly"><span class="k">Focus</span><span class="v"
                     data-v="Interaction design, UX improvement" data-s="Interaction design"></span></div>
-                <div class="spec fly"><span class="k">Domains</span><span class="v" data-v="Fintech, data, AI"
-                    data-s="Fintech, data, AI"></span></div>
+                <div class="spec fly"><span class="k">Domains</span><span class="v" data-v="Fintech, data, AI, XR"
+                    data-s="Fintech, data, AI, XR"></span></div>
                 <div class="spec fly"><span class="k">Currently</span><span class="v" data-v="MS HCI, Georgia Tech"
                     data-s="MS HCI"></span></div>
               </div>
@@ -3647,6 +3669,7 @@
       const WORK = [
         { t: 'ARTiPIO', href: 'artipio_new.html', ds: 'artipio_design_system.html', s: 'Fintech · 0→1', preview: 'artipio-preview', background: 'img/artipio_thumb.png', cap: 'Art investment app', tag: '2023—26', note: 'Deposit inquiries down 80%' },
         { t: 'Cisco Webex', href: 'webex.html', s: 'AI translation', img: 'img/webex-logo.png', cap: 'Speech-to-speech translation', tag: 'Sponsored · 2026', logo: true, note: '83 cross-language moments analyzed' },
+        { t: 'Spatial Studies', href: 'xr.html', s: 'AR · VR', img: 'assets/xr/home-thumb.webp', background: 'assets/xr/home-thumb.jpg', cap: 'Designing beyond the screen', tag: '2026', note: 'Unity, Vuforia, and VRED' },
         { t: 'Uni Survey', href: 'Uni%20Survey.html', s: 'Survey platform', preview: 'uni-preview', background: 'img/uni_thumb.png', cap: 'One-stop survey platform', tag: '2022', note: 'Usability tested with 30+ people' },
         { t: 'Trellis', href: 'https://sohyu-un.github.io/Trellis/', ext: true, s: 'AI prototyping', img: 'img/Trellis_logo.svg', background: 'img/trellis_thumb.png', cap: 'Mentor-matching service', tag: 'School project', note: 'Two-week team project' },
         { t: 'Baund', s: 'Short-form video', img: 'img/baund_thumb.png', cap: 'Short-form video app', tag: '2022—23', note: '30+ campaign assets a month', soon: true },
@@ -3660,7 +3683,7 @@
         item.className = 'tag';
         item.type = 'button';
         item.innerHTML = `<i class="pt"></i><span class="nm">${w.t}</span>`;
-        item.addEventListener('click', () => goTo(i));
+        item.addEventListener('click', () => goTo(i, true));
         keys.appendChild(item);
       });
 
@@ -3674,9 +3697,9 @@
       };
       const COLS = 37, ROWS = 13, BASE = ROWS - 8;
       // each letter is built while one work is on screen, in that work's colour (sampled from the thumbnails)
-      const PAL = ['#4A8BF5', '#7FD3F7', '#3355DD', '#F8C46C', '#F2552A'];   // ARTiPIO, Uni Survey, Webex, Trellis, Baund
-      const LETTER_CH = [0, 1, 2, 3, 4, 4];
-      const LETTER_COL = [PAL[0], PAL[1], PAL[2], PAL[3], PAL[4], '#F59A7E'];   // Baund's thumbnail fades orange → peach, so N and A split it
+      const PAL = ['#4A8BF5', '#7FD3F7', '#5FE3B4', '#3355DD', '#F8C46C', '#F2552A'];   // one colour per work, in WORK order
+      const LETTER_CH = [0, 1, 2, 3, 4, 5];
+      const LETTER_COL = PAL;
       const pieces = (() => {
         const out = []; let x0 = Math.round((COLS - (WORD.length * 6 - 1)) / 2);
         [...WORD].forEach((ch, li) => {
@@ -3780,7 +3803,7 @@
         const background = work.background ?? (work.logo ? null : work.img);
         if (background) bg.src = background;
         else bg.removeAttribute('src');
-        ch.textContent = `CH 0${i + 1} / 05`;
+        ch.textContent = `CH 0${i + 1} / 0${WORK.length}`;
         ['tp', 'tn', 't1'].forEach(id => document.getElementById(id).textContent = '');
       }
       function select(i) {
@@ -4223,19 +4246,21 @@
           tray.style.opacity = t > 0 ? '0' : String(bgIn);   // the card slots arrive with the level, not on the SELENA screen
           const navH = navEl.offsetHeight, endH = endEl.offsetHeight;
           // Leave room below Contact and enough width for the cards to expand on the next scroll.
-          const sc = Math.min(1, (h - navH - endH - 90) / 699, .86 * (w - 124) / (404 * 4)), gap = Math.min(30, (w - 48 - 4 * 404 * sc) / 3);
-          const cw = 404 * sc, chh = 644 * sc, top0 = navH + Math.max(28, (h - navH - (endH + 56 + chh + 30)) / 2) - 12, x0 = (w - (4 * cw + 3 * gap)) / 2;
+          // tablet portrait (where a row of four gets tiny): big cards in a row from the left edge; scrolling on slides the row along
+          const sc4 = Math.min(1, (h - navH - endH - 90) / 699, .86 * (w - 124) / (404 * 4)), swipe = Math.min(1, (h - navH - endH - 94) / (2 * 644), (w - 62) / 2 / 404) > sc4;
+          const sc = swipe ? Math.min(1.3, .7 * w / 404, (h - navH - endH - 100) / 644) : sc4, gap = swipe ? 20 : Math.min(30, (w - 48 - 4 * 404 * sc) / 3);
+          const cw = 404 * sc, chh = 644 * sc, top0 = swipe ? navH + Math.max(8, (h - navH - (endH + 60 + chh + 12)) / 2) : navH + Math.max(28, (h - navH - (endH + 56 + chh + 30)) / 2) - 12, x0 = swipe ? 32 : (w - (4 * cw + 3 * gap)) / 2;
           // past the Contact me stop: Contact me rises away and the four cards grow to fill the screen
-          const u = sm((p - PCT) / (1 - PCT - .004)), gap2 = 20, sc2 = Math.max(sc, Math.min(1, (w - 64 - 3 * gap2) / 4 / 404, (h - navH - 56) / 644));
-          const cw2 = 404 * sc2, ch2 = 644 * sc2, x2 = (w - (4 * cw2 + 3 * gap2)) / 2, y2 = navH + Math.max(20, (h - navH - ch2) / 2);
+          const u = sm((p - PCT) / (1 - PCT - .004)), gap2 = 20, sc2 = Math.max(sc, swipe ? Math.min(1.3, .7 * w / 404, (h - navH - 40) / 644) : Math.min(1, (w - 64 - 3 * gap2) / 4 / 404, (h - navH - 56) / 644));
+          const cw2 = 404 * sc2, ch2 = 644 * sc2, x2 = swipe ? 32 - u * Math.max(0, 4 * cw2 + 3 * gap2 - (w - 64)) : (w - (4 * cw2 + 3 * gap2)) / 2, y2 = navH + Math.max(swipe ? 12 : 20, (h - navH - ch2) / 2);
           endEl.style.top = (top0 + 42 - (endH + 140) * u) + 'px'; endEl.style.opacity = String(sm((t - .55) / .35) * (1 - sm(u / .6))); endEl.inert = t <= .75 || u > .3; endEl.style.pointerEvents = t > .75 && u <= .3 ? 'auto' : 'none';
           fcs.forEach((el, i) => {
             const k = sm((t - i * .08) / .55), r0 = slots[i].getBoundingClientRect(), s2 = lp(r0.width / 404, sc, k);
-            const X = lp(r0.left - wr.left, x0 + i * (cw + gap), k), Y = lp(r0.top - wr.top, top0 + endH + 60 + DY[i] * sc, k) - 40 * Math.sin(Math.PI * k);
+            const X = lp(r0.left - wr.left, x0 + i * (cw + gap), k), Y = lp(r0.top - wr.top, top0 + endH + 60 + (swipe ? 0 : DY[i] * sc), k) - 40 * Math.sin(Math.PI * k);
             el.style.opacity = t > 0 ? '1' : '0'; el.style.pointerEvents = t > .9 ? 'auto' : 'none';
             if (i === zoom) return;
             const Xu = lp(X, x2 + i * (cw2 + gap2), u), Yu = lp(Y, y2, u), su = lp(s2, sc2, u);
-            el.style.transform = `translate(${Xu - 202 * (1 - su)}px, ${Yu - 322 * (1 - su)}px) rotate(${ROT[i] * k * (1 - u)}deg) scale(${su})`;   // scaled about its centre
+            el.style.transform = `translate(${Xu - 202 * (1 - su)}px, ${Yu - 322 * (1 - su)}px) rotate(${ROT[i] * k * (1 - u) * (swipe ? .35 : 1)}deg) scale(${su})`;   // scaled about its centre
           });
         }
         function loop(t) {
@@ -4407,8 +4432,19 @@
           if (Math.abs(q - c) * WORK.length > .06) goTo(i);
         }, 160);
       }, { passive: true });
-      function goTo(i) {
+      function goTo(i, fromIndex = false) {
         const fraction = (i + .5) / WORK.length;
+        if (fromIndex && wide()) {
+          clearTimeout(snapT);
+          cancelAnimationFrame(glideFrame);
+          stepping = held = false;
+          glideEnd = performance.now();
+          scrollTo({ top: scrollTopAt(EX + (CH_END - EX) * fraction), behavior: 'instant' });
+          onScroll(true);
+          return;
+        }
+        // desktop: the same glide as a wheel step, so trackpad momentum still arriving can't pull it elsewhere
+        if (wide() && !screen.classList.contains('off')) { cancelAnimationFrame(glideFrame); stepping = false; glide(EX + (CH_END - EX) * fraction); return; }
         const top = wide()
           ? scrollTopAt(EX + (CH_END - EX) * fraction)
           : scrollY + mobileStageTop() + mobileScrollDistance() * fraction;
