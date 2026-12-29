@@ -142,3 +142,6 @@
   .sk-navigation .rsm:hover b { animation: none; }
   .sk-navigation a.rsm { transition: none; }
 }
+
+/* Inside a case study the header takes the page's own (darker) background. */
+.case-study:not(.about-page) .sk-site-header { --sk-header-bg: var(--background-default); }
