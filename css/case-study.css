@@ -140,17 +140,6 @@
   line-height: var(--heading-line-height);
   letter-spacing: var(--heading-letter-spacing);
 }
-.case-study .cs-milestone { display: flex; align-items: stretch; position: relative; padding-left: 6px; }
-.case-study .cs-milestone::before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--text-accent);
-}
-.case-study .cs-milestone h4 { margin: 0; font-size: var(--title-medium-font-size); font-weight: var(--font-weight-medium); line-height: var(--body-line-height); }
 .case-study .cs-divider { height: 1px; background: var(--border-default); }
 
 .case-study .cs-takeaways {
