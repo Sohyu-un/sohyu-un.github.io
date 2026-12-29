@@ -5,6 +5,7 @@
 }
 .uni-survey .project-detail { min-width: 0; }
 .uni-survey .cs-hero-placeholder > img { display: block; }
+.uni-survey .cs-hero-placeholder { aspect-ratio: auto; }
 .uni-survey .project-introduction {
   padding-block: var(--cs-section-space);
 }
