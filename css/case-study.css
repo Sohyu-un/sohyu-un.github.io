@@ -939,7 +939,7 @@
     width: 24px;
     height: 24px;
     transform: translate(-50%, -50%);
-    background: url("assets/artipio/voc/arrow.svg") center / contain no-repeat;
+    background: url("../assets/artipio/voc/arrow.svg") center / contain no-repeat;
     pointer-events: none;
   }
   .case-study .cs-architecture-card-body { flex-direction: column; align-items: flex-start; gap: var(--space-3); }

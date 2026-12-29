@@ -1,6 +1,6 @@
 @font-face {
   font-family: "ARTiPIO Input Pretendard";
-  src: url("assets/artipio/input/PretendardVariable.woff2") format("woff2");
+  src: url("../assets/artipio/input/PretendardVariable.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
