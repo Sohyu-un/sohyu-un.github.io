@@ -26,7 +26,6 @@
       };
       register('.cs-hero-copy.cs-scroll-reveal, .cs-section-header, .cs-deposit-header, .cs-redesign-header, .cs-consent-header, .uni-review-header');
       register('.cs-overview-intro, .cs-deposit-preview, .cs-redesign-preview, .cs-consent-preview, .uni-overview .cs-metadata, .uni-prototype-grid', 100);
-      register('.cs-milestone', 100, 100);
       register('.cs-voc-intro');
       register('.cs-voc-process > .cs-voc-process-card', 100, 100);
       register('.cs-voc-chart', 100);

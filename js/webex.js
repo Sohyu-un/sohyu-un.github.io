@@ -28,20 +28,6 @@
   }, { threshold: 0.25 });
   io.observe(hub);
 })();
-// Webex case study: switch the prototype screens with the tab and step buttons.
-(() => {
-  document.querySelectorAll('.wx-tabs, .wx-flow').forEach(box => {
-    const buttons = [...box.querySelectorAll('[data-i]')];
-    const images = [...box.querySelectorAll('.wx-tab-view img')];
-    const attr = box.classList.contains('wx-flow') ? 'aria-pressed' : 'aria-selected';
-    buttons.forEach(button => button.addEventListener('click', () => {
-      const i = Number(button.dataset.i);
-      buttons.forEach(b => b.setAttribute(attr, String(b === button)));
-      images.forEach((img, k) => { img.hidden = k !== i; });
-    }));
-  });
-})();
-
 // The shared reveal script only knows the ARTiPIO and Uni Survey blocks; reveal this page's own blocks the same way.
 (() => {
   const els = [...document.querySelectorAll('.cs-main .cs-scroll-reveal')];
@@ -104,14 +90,6 @@
     const n = +e.data.slice(8);
     box.steps.forEach((b) => { const on = +b.dataset.step === n; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
   });
-})();
-
-// recorded prototype clips: play only while on screen
-(() => {
-  const vids = document.querySelectorAll('video.wx-play');
-  if (!vids.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.3 });
-  vids.forEach((v) => io.observe(v));
 })();
 
 // live prototype embeds: fit to width, play the demo only while on screen
