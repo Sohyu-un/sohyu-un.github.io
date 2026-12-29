@@ -10,7 +10,6 @@
   --indicator-active: var(--text-accent);
   --action-primary-background: var(--text-accent);
   --action-primary-text: var(--background-default);
-  --color-project-artipio-background: #f0f7ff;
   --font-family: "Geist", sans-serif;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -35,7 +34,6 @@
   --body-long-max-width: 65ch;
   --text-letter-spacing: -0.025em;
   --label-letter-spacing: 0.06em;
-  --font-size-min: 0.6875rem; /* 11px floor for readable captions */
   /* Role-based heading scale */
   --heading-section-font-size: 2.5rem;
   --heading-section-font-weight: var(--font-weight-semibold);
@@ -66,8 +64,6 @@
   --content-max-width: 83rem; /* 1328px inside the 1440px frame */
   --page-gutter: 3.5rem;
   --navigation-height: 4rem;
-  --project-gap: clamp(2rem, 6.66667vw, 6rem);
-  --featured-gap: clamp(2rem, 3.88889vw, 3.5rem);
 }
 
 *,
@@ -223,18 +219,6 @@ img {
   gap: var(--space-8);
   font-size: var(--body-small-font-size);
 }
-.navigation-active {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-.navigation-active::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  flex: 0 0 5px;
-  background: var(--indicator-active);
-}
 .project-index,
 .footer-bottom {
   display: flex;
@@ -247,10 +231,6 @@ h1 {
   font-weight: var(--font-weight-semibold);
   line-height: var(--display-hero-line-height);
   letter-spacing: var(--display-hero-letter-spacing);
-}
-.work-directory {
-  padding-top: var(--space-3);
-  padding-bottom: var(--space-8);
 }
 .projects {
   display: flex;
@@ -267,40 +247,6 @@ h1 {
 .contact-invitation > * {
   min-width: 0;
 }
-.project-artwork {
-  display: block;
-}
-.homepage .project-artwork {
-  aspect-ratio: var(--artwork-aspect-ratio);
-  border-radius: var(--radius-artwork);
-  overflow: hidden;
-}
-.project-artwork > img {
-  width: 100%;
-  aspect-ratio: var(--artwork-aspect-ratio);
-  object-fit: cover;
-}
-.artipio-artwork {
-  aspect-ratio: var(--artwork-aspect-ratio);
-  background: var(--color-project-artipio-background);
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-}
-.artipio-artwork > img {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  object-fit: cover;
-}
-.homepage .webex-artwork {
-  background: linear-gradient(135deg, #252d53 0%, #1a3f56 52%, #175049 100%);
-}
-.homepage .webex-artwork > img {
-  height: 100%;
-}
-[data-coming-soon] .project-copy { cursor: pointer; }
 [data-coming-soon] button {
   padding: 0;
   border: 0;
@@ -310,29 +256,11 @@ h1 {
   letter-spacing: inherit;
   cursor: pointer;
 }
-[data-coming-soon] .project-artwork { width: 100%; }
 [data-coming-soon] button:focus-visible {
   outline: 2px solid var(--text-accent);
   outline-offset: 6px;
 }
-.coming-soon-notice {
-  box-sizing: border-box;
-  width: min(25rem, calc(100% - 2 * var(--page-gutter)));
-  padding: var(--space-5);
-  border: 1px solid var(--border-default);
-  border-radius: var(--space-5);
-  background: var(--neutral-900);
-  color: var(--text-primary);
-}
-.coming-soon-notice::backdrop { background: rgb(0 0 0 / .34); }
-.coming-soon-notice h2 {
-  margin-bottom: var(--space-2);
-  font-size: var(--heading-small-font-size);
-  font-weight: var(--heading-small-font-weight);
-  line-height: var(--heading-small-line-height);
-}
 .coming-soon-notice h2:focus { outline: none; }
-.coming-soon-notice p { font-size: var(--body-small-font-size); }
 @media (prefers-reduced-motion: no-preference) {
   .coming-soon-notice[open] { animation: coming-soon-dialog-in 200ms ease-out both; }
   .coming-soon-notice[open]::backdrop { animation: coming-soon-backdrop-in 200ms ease-out both; }
@@ -350,11 +278,6 @@ h1 {
 }
 @keyframes coming-soon-backdrop-out {
   to { opacity: 0; }
-}
-.project-copy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
 }
 h2 {
   font-size: var(--heading-card-font-size);
@@ -377,81 +300,9 @@ h2 {
   outline: 2px solid var(--text-accent);
   outline-offset: 6px;
 }
-.project-description {
-  color: var(--text-secondary);
-}
-.project-index {
-  align-items: baseline;
-}
-.project-index > :last-child {
-  text-align: right;
-}
-.project-action {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  border-top: 1px solid var(--neutral-900);
-  padding-block: var(--space-4) var(--space-2);
-  font-size: var(--body-default-font-size);
-}
-.artipio-design-system-link {
-  display: flex;
-  align-items: center;
-  gap: clamp(var(--space-1), 1.12vw, var(--space-3));
-  padding: clamp(var(--space-2), 1.67vw, var(--space-5));
-  border: 0.0625rem solid var(--background-default);
-  border-radius: var(--space-3);
-  background: var(--neutral-900);
-  font-size: clamp(1rem, 1.4vw, var(--title-medium-font-size));
-  font-weight: var(--font-weight-medium);
-}
 .artipio-design-system-link:hover {
   background: color-mix(in srgb, var(--neutral-900) 65%, var(--background-default));
   text-decoration: none;
-}
-.artipio-design-system-link img {
-  flex: none;
-  width: clamp(1.5rem, 2.23vw, 2rem);
-  height: auto;
-}
-.action-arrow {
-  font-size: var(--heading-h3-font-size);
-  font-weight: var(--heading-h3-font-weight);
-  line-height: var(--heading-h3-line-height);
-  letter-spacing: var(--heading-h3-letter-spacing);
-}
-.project-entry {
-  border-top: 1px solid var(--border-default);
-  padding-top: var(--space-8);
-}
-.project-standard {
-  grid-template-columns: minmax(0, 664fr) minmax(0, 568fr);
-  gap: var(--project-gap);
-}
-.project-standard .project-copy {
-  padding-inline: var(--space-5) var(--space-9);
-}
-.project-reversed {
-  grid-template-columns: minmax(0, 568fr) minmax(0, 664fr);
-}
-.project-reversed .project-artwork {
-  grid-column: 2;
-  grid-row: 1;
-}
-.project-reversed .project-copy {
-  grid-column: 1;
-  grid-row: 1;
-  padding-inline: var(--space-9) var(--space-5);
-}
-.trellis-artwork {
-  background: #ffe791;
-}
-.trellis-artwork > img {
-  height: 100%;
-  aspect-ratio: auto;
-  object-fit: contain;
-  object-position: center;
 }
 .site-footer {
   margin-top: var(--space-12);

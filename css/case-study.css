@@ -67,7 +67,6 @@
   background: var(--indicator-active);
 }
 .case-study .cs-title { width: 100%; max-width: none; text-align: center; }
-.case-study .cs-description { width: 100%; text-align: center; }
 .case-study .cs-metadata {
   display: grid;
   grid-template-columns: minmax(0, 180px) repeat(3, minmax(0, 220px)) minmax(0, 180px);
@@ -141,7 +140,6 @@
   line-height: var(--heading-line-height);
   letter-spacing: var(--heading-letter-spacing);
 }
-.case-study .cs-timeline { display: flex; flex-direction: column; }
 .case-study .cs-milestone { display: flex; align-items: stretch; position: relative; padding-left: 6px; }
 .case-study .cs-milestone::before {
   content: "";
@@ -152,10 +150,7 @@
   width: 2px;
   background: var(--text-accent);
 }
-.case-study .cs-milestone-copy { min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); padding-inline: var(--space-5); }
-.case-study .cs-milestone-copy strong { color: var(--text-primary); }
 .case-study .cs-milestone h4 { margin: 0; font-size: var(--title-medium-font-size); font-weight: var(--font-weight-medium); line-height: var(--body-line-height); }
-.case-study .cs-timeline-arrow { line-height: var(--body-line-height); }
 .case-study .cs-divider { height: 1px; background: var(--border-default); }
 
 .case-study .cs-takeaways {
@@ -802,7 +797,6 @@
 .cs-edge .gh b { font-size: 16px; font-weight: 500; }
 .cs-edge .gh .sc { font-size: 12px; letter-spacing: .06em; color: var(--ink-2); text-align: right; }
 .cs-edge .gh .sc em { font-style: normal; color: var(--ink-3); margin-right: 8px; }
-.cs-edge .gh .sc .pri { color: var(--ink); }
 
 .cs-edge .scale { position: relative; height: 196px; margin: 0 6px; }
 .cs-edge .axis { position: absolute; left: 0; right: 0; top: 74px; height: 4px; border-radius: 2px; background: var(--panel-2); }
@@ -830,14 +824,12 @@
 .cs-edge .mk.ent .lab { color: var(--ent); }
 .cs-edge .mk.ent.bad .dot { background: var(--bad); box-shadow: 0 0 0 6px rgba(255,122,114,.18); transform: scale(1.1); }
 .cs-edge .mk.ent.bad .lab { color: var(--bad); }
-.cs-edge .mk.cap-on .dot { box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 0%, transparent); }
 
 /* readout: the decision in one line */
 .cs-edge .rule { border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 8px; font-size: 15px; line-height: 1.5; }
 .cs-edge .rule p { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
 .cs-edge .rule .k { color: var(--ink-3); font-size: 12px; width: 52px; flex: none; letter-spacing: .04em; }
 .cs-edge .rule .v { transition: opacity .25s ease; }
-.cs-edge .dep-t { color: var(--dep); } .cs-edge .lim-t { color: var(--lim); } .cs-edge .ent-t { color: var(--ent); } .cs-edge .bad-t { color: var(--bad); }
 .cs-edge .swap { opacity: 0; }
 
 /* warnings */
@@ -851,22 +843,7 @@
 .cs-edge .w[data-w="0"].on { border-color: var(--dep); } .cs-edge .w[data-w="0"] .t i { color: var(--dep); }
 .cs-edge .w[data-w="1"].on { border-color: var(--lim); } .cs-edge .w[data-w="1"] .t i { color: var(--lim); }
 
-/* the app's own field, so the warning is concrete */
-.cs-edge .ui { background: #f6f7f8; color: #2f3842; border-radius: 16px; padding: 16px 18px 14px; font-family: "Geist", sans-serif; }
-.cs-edge .ui small { font-size: 12px; color: #627487; }
-.cs-edge .ui .field { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #ff4d43; padding: 6px 0 8px; margin-top: 4px; }
-.cs-edge .ui .field b { font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
-.cs-edge .ui .field span { font-size: 13px; color: #627487; }
-.cs-edge .ui .msg { display: flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; color: #e5251f; min-height: 18px; }
-.cs-edge .ui .msg svg { flex: none; }
-.cs-edge .ui .msg span { transition: opacity .25s ease; }
 /* each warning shown as the part of the app screen where it appears */
-.cs-edge .mini { background: #f6f7f8; color: #2f3842; border-radius: 14px; padding: 16px 16px 14px; font-size: 14px; }
-.cs-edge .mini .r { display: flex; justify-content: space-between; align-items: baseline; }
-.cs-edge .mini .r b { font-size: 18px; font-weight: 600; color: #006bd6; font-variant-numeric: tabular-nums; }
-.cs-edge .mini .err { margin: 4px 0 0; text-align: right; font-size: 12.5px; color: #e5251f; min-height: 17px; transition: opacity .3s ease; }
-.cs-edge .mini .sub { color: #627487; margin-top: 8px; font-variant-numeric: tabular-nums; }
-.cs-edge .mini .btn { margin-top: 14px; height: 40px; border-radius: 8px; background: #edf0f5; color: #b7c2ce; font-weight: 600; font-size: 14px; display: grid; place-items: center; }
 .cs-edge .w:not(.on) .err { opacity: 0; }
 .cs-edge .w:not(.on) .btn { color: #cfd6de; }
 .cs-edge .replay { position: fixed; right: 18px; bottom: 18px; font: 13px "Geist", sans-serif; color: var(--ink-2); background: #232524; border: 1px solid #3a3c3b; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
