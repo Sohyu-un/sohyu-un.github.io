@@ -229,7 +229,7 @@
       <section class="view v-home" id="vHome">
         <div class="abs h-head"><svg class="logo" width="104" height="20" viewBox="0 0 104 20" fill="none" role="img" aria-label="ARTiPIO"><path d="M68.1944 0.0384763C67.9474 0.0128254 67.7004 0 67.4481 0C67.4455 0 67.4403 0 67.4377 0H61.0536V20H62.4032V1.33128H67.4507C70.8391 1.33128 73.5852 4.09901 73.5852 7.51315C73.5852 10.9273 70.8391 13.6924 67.4507 13.6924C67.4143 13.6924 67.3831 13.6924 67.3467 13.6924H65.7734V15.0237H67.0372C67.1283 15.0237 67.2089 15.0237 67.2739 15.0237C67.3727 15.0237 67.4377 15.0237 67.4481 15.0237C71.575 15.0237 74.9296 11.6532 74.9296 7.51315C74.9296 3.62447 71.9703 0.41811 68.1944 0.0410414V0.0384763Z" fill="black"/><path d="M37.7795 7.51058C37.7795 3.62191 34.8202 0.415544 31.0443 0.0384763C30.7973 0.0128254 30.5502 0 30.298 0C30.2954 0 30.2902 0 30.2876 0L23.9034 0V20H25.2531V1.33128H30.3006C33.689 1.33128 36.4351 4.09901 36.4351 7.51315C36.4351 10.9273 33.689 13.6924 30.3006 13.6924C30.2642 13.6924 30.233 13.6924 30.1966 13.6924H28.6233V15.0237H29.8871C29.9781 15.0237 30.0587 15.0237 30.1237 15.0237C30.2226 15.0237 30.2876 15.0237 30.298 15.0237C30.8987 15.0237 31.4786 14.9442 32.0403 14.8108L36.0762 20.0026H37.7769L33.3821 14.3491C35.9722 13.1666 37.7821 10.5502 37.7821 7.51315L37.7795 7.51058Z" fill="black"/><path d="M0 20H1.73711L18.5023 2.19059V20H19.7401V0H18.6245L0 20Z" fill="black"/><path d="M38.8223 1.27485H43.9894V20H45.2818V1.27485H50.5607V0H38.8223V1.27485Z" fill="black"/><path d="M55.5302 4.93266H54.2664V20H55.5302V4.93266Z" fill="black"/><path d="M55.5302 0H54.2664V2.61126H55.5302V0Z" fill="black"/><path d="M79.8497 0H78.5573V20H79.8497V0Z" fill="black"/><path d="M93.5645 0C87.9657 0 83.4253 4.47865 83.4253 10.0013C83.4253 15.5239 87.9657 20.0026 93.5645 20.0026C99.1633 20.0026 103.704 15.5239 103.704 10.0013C103.704 4.47865 99.1659 0 93.5645 0ZM93.5645 18.6713C88.7094 18.6713 84.7749 14.7903 84.7749 10.0013C84.7749 5.21226 88.7094 1.33128 93.5645 1.33128C98.4195 1.33128 102.354 5.21226 102.354 10.0013C102.354 14.7903 98.4195 18.6713 93.5645 18.6713Z" fill="black"/></svg><span class="r">Sign In
           <svg viewBox="0 0 24 24" fill="none" stroke="#1f2a35" stroke-width="1.8"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span></div>
-        <img class="abs hero" id="hero" src="assets/artipio/purchase-mock/home.jpg" alt="" />
+        <img class="abs hero" id="hero" src="../../assets/artipio/purchase-mock/home.jpg" alt="" />
         <div class="abs guide"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10h3l6-4v12l-6-4H4z" fill="#4d85f0"/><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5M19 7a7 7 0 0 1 0 10" stroke="#4d85f0" stroke-width="1.6" stroke-linecap="round"/></svg></span>
           <p>New to <em>Art Subscriptions?</em><small>Read the Guide</small></p></div>
         <div class="abs banner"><b>Manage Accounts &amp; Funds</b><span>Learn how to open your account</span>
@@ -246,7 +246,7 @@
 
       <!-- 2. Offering -->
       <section class="view v-offer next" id="vOffer">
-        <img class="abs o-art" id="oArt" src="assets/artipio/purchase-mock/detail.jpg" alt="" />
+        <img class="abs o-art" id="oArt" src="../../assets/artipio/purchase-mock/detail.jpg" alt="" />
         <div class="abs card o-info stag s1"><h3>David Hockney</h3><div class="d">30th May 2021, From the Studio</div><hr>
           <div class="row">Subscription Period<b>2025.2.20 10:00-<br>2025.2.26 15:00</b></div>
           <div class="row">Total Amount<b>$592,000</b></div></div>
@@ -377,7 +377,7 @@
   // home card grows into the offering header
   async function morphToOffer() {
     const m = document.createElement('div'); m.className = 'morph';
-    m.innerHTML = `<img src="assets/artipio/purchase-mock/card.jpg"><img class="b" src="${$('oArt').src}">`;   // the home card alone, so it can grow into the offering header
+    m.innerHTML = `<img src="../../assets/artipio/purchase-mock/card.jpg"><img class="b" src="${$('oArt').src}">`;   // the home card alone, so it can grow into the offering header
     Object.assign(m.style, { left: '28px', top: '124px', width: '318px', height: '374px' });
     $('screen').insertBefore(m, touch);
     const scr = $('screen'); scr.classList.add('nt');

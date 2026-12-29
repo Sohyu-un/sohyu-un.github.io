@@ -502,11 +502,11 @@
   object-fit: cover;
   object-position: center;
 }
-.case-study .cs-redesign-preview:has(> iframe[data-src^="artipio-deposit.html"]) {
+.case-study .cs-redesign-preview:has(> iframe[data-src^="demos/artipio/deposit.html"]) {
   aspect-ratio: 399 / 836;
   border-radius: 0;
 }
-.case-study .cs-redesign-preview > iframe[data-src^="artipio-deposit.html"],
+.case-study .cs-redesign-preview > iframe[data-src^="demos/artipio/deposit.html"],
 .case-study .cs-purchase-preview > iframe {
   display: block;
   width: 100%;
