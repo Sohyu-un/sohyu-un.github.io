@@ -700,6 +700,12 @@
       min-height: 1em;
     }
 
+    /* long titles (Spatial Studies) stay on one line on desktop: shrink to the column instead of wrapping */
+    @media (min-width: 641px) {
+      .term { container-type: inline-size; }
+      .term .nm.long { white-space: nowrap; font-size: min(var(--t2), 13.9cqi); }
+    }
+
     .term .ln {
       font-family: var(--display);
       font-size: var(--t4);
@@ -3835,6 +3841,7 @@
         const w = WORK[i], el = id => document.getElementById(id);
         const parts = [['tp', `> CH 0${i + 1} · ${w.s}`], ['tn', w.t], ['t1', `${w.cap} · ${w.tag}`]];
         el('tn').classList.remove('title-glitch');
+        el('tn').classList.toggle('long', w.t.length > 12);
         el('tg').classList.remove('shown');
         parts.forEach(([id]) => el(id).textContent = '');
         el('tg').textContent = w.soon ? 'Case study coming soon' : 'Open case study';   // Webex and Baund aren't written yet
