@@ -11,17 +11,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="js/scroll-reveal.js?v=c2a2546f"></script>
-  <script src="js/uni-survey-results.js?v=c8af212a" defer></script>
   <link rel="stylesheet" href="css/newstyle.css?v=74bf11a9" />
   <script src="js/site-header.js?v=16a94a0b" defer></script>
   <link rel="stylesheet" href="css/case-study.css?v=8f1b2009" />
-  <link rel="stylesheet" href="css/uni-survey.css?v=faec0c85" />
+  <link rel="stylesheet" href="css/uni-survey.css?v=50351ee4" />
+  <link rel="stylesheet" href="css/uni-results-motion.css?v=1b2f6e0e" />
+  <link rel="stylesheet" href="css/uni-sampling-redesign.css?v=d3490099" />
+  <link rel="stylesheet" href="css/uni-home-redesign.css?v=383f2b45" />
   <link rel="stylesheet" href="css/heading-fade.css?v=8e9e9b8e" />
   <script src="js/heading-fade.js?v=5d5453a8"></script>
   <link rel="stylesheet" href="css/spotlight-cursor.css?v=78800fff" />
   <script src="js/spotlight-cursor.js?v=db968161" defer></script>
   <script src="js/analytics.js?v=1735ed6a" defer></script>
-  <link rel="stylesheet" href="css/sk-navigation.css?v=6ec0dd73" />
+  <link rel="stylesheet" href="css/sk-navigation.css?v=81c0cb99" />
   <link rel="stylesheet" href="css/uni-hero.css?v=21bb8de9" />
 </head>
 
@@ -335,7 +337,7 @@
 
         <div class="cs-redesign-layout">
           <figure class="cs-redesign-preview cs-scroll-reveal">
-            <img src="assets/uni-survey/home-redesign.png" width="3840" height="3010"
+            <img src="assets/uni-survey/home-redesign.webp" width="2560" height="2007"
               alt="Redesigned UNI SURVEY Home page with a persistent sidebar, survey templates, My Surveys, and Open Surveys." />
             <span class="uni-home-redesign-marker label" style="--marker-x: 8%; --marker-y: 37%;"
               aria-hidden="true">01</span>
@@ -396,7 +398,7 @@
 
         <div class="cs-redesign-layout">
           <figure class="cs-redesign-preview cs-scroll-reveal">
-            <img src="assets/uni-survey/sampling-redesign.png" width="3030" height="2160"
+            <img src="assets/uni-survey/sampling-redesign.webp" width="2560" height="1825"
               alt="Sampling settings with a creation progress indicator, respondent count, and filtering controls." />
             <span class="uni-redesign-marker label" style="--marker-x: 24%; --marker-y: 32%;"
               aria-hidden="true">01</span>
@@ -431,33 +433,6 @@
         <figure class="cs-redesign-preview uni-results-preview cs-scroll-reveal">
           <img src="assets/uni-survey/results-redesign.png" width="3030" height="2160"
             alt="UNI SURVEY Results dashboard showing progress navigation, the status summary, question list, and results cards." />
-          <div class="uni-results-demo">
-            <div class="uni-results-controls" aria-hidden="true">
-              <div class="uni-results-tabs">
-                <span data-control="pie">
-                  <img src="assets/uni-survey/results-pie-idle.svg" alt="" />
-                  <img src="assets/uni-survey/results-pie-active.svg" alt="" />Pie
-                </span>
-                <span data-control="bar">
-                  <img src="assets/uni-survey/results-bar-idle.svg" alt="" />
-                  <img src="assets/uni-survey/results-bar-active.svg" alt="" />Bar
-                </span>
-              </div>
-              <div class="uni-results-sort">
-                <span data-control="option"><img src="assets/uni-survey/results-sort.svg" alt="" />Sort by Option</span>
-                <span data-control="value">Sort by %</span>
-              </div>
-              <div class="uni-results-units">
-                <span data-control="percent">%</span>
-                <span data-control="count">N</span>
-              </div>
-              <i class="uni-results-pointer"></i>
-            </div>
-            <svg class="uni-results-chart" viewBox="0 0 470 158" role="img">
-              <g data-chart="pie"></g>
-              <g data-chart="bar"></g>
-            </svg>
-          </div>
         </figure>
       </section>
 
@@ -502,26 +477,6 @@
                   </div>
                 </div>
               </figure>
-              <div class="detail-content">
-
-                <!-- 프로토타입 설명 텍스트 -->
-                <div class="detail-block cs-scroll-reveal">
-                  <p class="type-body text-secondary">
-                    This prototype demonstrates the seamless user flow from the main dashboard straight to the survey
-                    results page. By optimizing the navigation path, it eliminates unnecessary steps and allows users to
-                    access deep-dive data instantly with minimal clicks.
-                  </p>
-                </div>
-
-                <!-- 💡 비디오 태그가 성공했던 구조(media-detail__content)를 그대로 빌려와 iframe을 감쌉니다 -->
-                <div class="media-detail__content cs-scroll-reveal" style="margin-top: 30px;">
-                  <iframe src="./demos/prototyping/index.html?v=b4a617bf" width="100%" height="600"
-                    style="display: block; width: 100%; border: 1px solid #ddd; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);"
-                    title="Prototyping Demo">
-                  </iframe>
-                </div>
-
-              </div>
             </div>
 
           </div>
@@ -560,6 +515,9 @@
     </footer>
   </main>
   <script src="js/uni-hero.js?v=4ba4e1f8"></script>
+  <script src="js/uni-home-redesign.js?v=20c32f68"></script>
+  <script src="js/uni-sampling-redesign.js?v=e6264052"></script>
+  <script src="js/uni-results-motion.js?v=cd04d028"></script>
 </body>
 
 </html>

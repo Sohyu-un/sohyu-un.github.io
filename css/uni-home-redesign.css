@@ -1,0 +1,55 @@
+/* Uni Survey / Home redesign: a spotlight follows the three design notes. Layers are added by uni-home-redesign.js. */
+.uni-home-redesign { --uhr-move: 800ms cubic-bezier(.65, 0, .2, 1); }
+.uhr, .uhr > * { position: absolute; }
+.uhr { inset: 0; pointer-events: none; }
+.uhr-dim, .uhr-lit { inset: 0; }
+.uhr-dim { background: #10131c; opacity: 0; transition: opacity 500ms ease; }
+.uhr-lit, .uhr-card { background-image: var(--uhr-image); background-repeat: no-repeat; }
+.uhr-lit { background-size: 100% 100%; opacity: 0; transition: clip-path var(--uhr-move), opacity 500ms ease; }
+.uni-home-redesign[data-step] .uhr-dim { opacity: .62; }
+.uni-home-redesign[data-step] .uhr-lit { opacity: 1; }
+
+/* 01: the highlight walks down the menu */
+.uhr-nav { left: .83%; top: 10.83%; width: 12.35%; height: 3.6%; border: 2px solid var(--text-accent); border-radius: 99px; opacity: 0; transition: opacity 250ms ease; }
+.uni-home-redesign[data-step="1"] .uhr-nav { opacity: 1; animation: uhr-nav 2.3s 500ms cubic-bezier(.6, 0, .2, 1) both; }
+/* Each menu item is 60 / 54 of the highlight's own height below the last. */
+@keyframes uhr-nav {
+  0%, 8% { transform: none; }
+  20%, 26% { transform: translateY(111.1%); }
+  38%, 44% { transform: translateY(222.2%); }
+  56%, 62% { transform: translateY(333.3%); }
+  74%, 80% { transform: translateY(444.4%); }
+  92%, 100% { transform: translateY(555.5%); }
+}
+
+/* 02: the template cards step forward */
+.uhr-card { top: 18.07%; width: 18.96%; height: 15.22%; border-radius: 6px; visibility: hidden; transition: transform 550ms cubic-bezier(.2, .7, .2, 1), box-shadow 550ms ease, visibility 0s 550ms; }
+.uni-home-redesign[data-step="2"] .uhr-card { visibility: visible; transform: translateY(-7%) scale(1.035); box-shadow: 0 14px 26px -8px #10131c80; transition-delay: calc(550ms + var(--i) * 130ms), calc(550ms + var(--i) * 130ms), 500ms; }
+
+/* 03: one spotlight divides into three sections */
+.uni-home-redesign[data-step="3"] .uhr-lit:nth-child(3) { transition-delay: 450ms, 0s; }
+.uni-home-redesign[data-step="3"] .uhr-lit:nth-child(4) { transition-delay: 900ms, 0s; }
+.uhr-box { left: 14.06%; width: 81.15%; border: 2px solid var(--text-accent); border-radius: 7px; opacity: 0; transition: opacity 300ms ease; }
+.uni-home-redesign[data-step="3"] .uhr-box { opacity: 1; transition-delay: calc(650ms + var(--i) * 450ms); }
+
+/* The note being shown stays bright, and its line reaches the part it describes */
+.uni-home-redesign .cs-redesign-card { transition: border-color 400ms ease; cursor: default; }
+.uni-home-redesign .cs-redesign-card > :not(.cs-redesign-connector) { transition: opacity 400ms ease; }
+.uni-home-redesign[data-step] .cs-redesign-card:not(.is-active) { border-color: color-mix(in srgb, var(--text-accent) 35%, transparent); }
+.uni-home-redesign[data-step] .cs-redesign-card:not(.is-active) > :not(.cs-redesign-connector) { opacity: .5; }
+.uni-home-redesign .cs-redesign-card:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 4px; }
+.uni-home-redesign .cs-redesign-connector { z-index: 1; transition: width var(--uhr-move), opacity 400ms ease; }
+.uni-home-redesign[data-step] .cs-redesign-card:not(.is-active) .cs-redesign-connector { opacity: .3; }
+.uni-home-redesign .cs-redesign-card.is-active .cs-redesign-connector { width: calc(10.6132% + 48px); }
+.uni-home-redesign[data-step] .uni-home-redesign-marker { opacity: 0; }
+.uni-home-redesign-marker { transition: opacity 300ms ease; }
+
+/* Phone: the screen stays in view while the notes scroll past it */
+@media (max-width: 767px) {
+  .uni-survey .uni-home-redesign .cs-redesign-layout { display: flex; flex-direction: column; }
+  .uni-survey .uni-home-redesign .cs-redesign-preview { position: sticky; top: var(--uhr-top, 84px); z-index: 2; flex: none; box-shadow: 0 0 0 14px var(--background-default); }
+  .uhr-nav, .uhr-box { border-width: 1.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uhr *, .uni-home-redesign .cs-redesign-connector { transition: none !important; animation: none !important; }
+}

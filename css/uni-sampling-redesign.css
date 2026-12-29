@@ -1,0 +1,74 @@
+/* Uni Survey / Sampling redesign: a cursor works the settings and the table answers, then the progress bar steps through.
+   Layers are added by uni-sampling-redesign.js. */
+.uni-sampling-redesign { --usr-move: 700ms cubic-bezier(.65, 0, .2, 1); --usr-blue: #078ad6; }
+.usr, .usr * { position: absolute; }
+.usr { inset: 0; pointer-events: none; }
+.usr-dim, .usr-lit { inset: 0; }
+.usr-dim { background: #10131c; opacity: 0; transition: opacity 500ms ease; }
+.usr-lit { background: var(--usr-image) 0 0 / 100% 100% no-repeat; opacity: 0; transition: clip-path var(--usr-move), opacity 500ms ease; }
+.uni-sampling-redesign[data-step] .usr-dim { opacity: .62; }
+.uni-sampling-redesign[data-step] .usr-lit { opacity: 1; }
+
+/* 01: a working copy of the controls sits on the picture, so every number can change */
+@font-face { font-family: "Uni Digits"; font-weight: 500; src: url("../assets/fonts/uni-digits-medium.woff2") format("woff2"); }
+@font-face { font-family: "Uni Digits"; font-weight: 400; src: url("../assets/fonts/uni-digits-regular.woff2") format("woff2"); }
+.usr-live { inset: 0; opacity: 0; transition: opacity 300ms ease; container-type: size; font: 400 16px/1 "Uni Digits", Roboto, sans-serif; color: #666; }
+.uni-sampling-redesign[data-step="1"] .usr-live { opacity: 1; }
+.usr-white { background: #fff; }
+.usr-soft { background: #fafafa; }
+.usr-num { font-size: 1.12cqw; display: grid; place-items: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.usr-num.is-blue { font-weight: 500; font-size: 1.04cqw; color: var(--usr-blue); }
+.usr-num.is-people { justify-content: end; font-weight: 500; font-size: 1.09cqw; color: #575757; }
+.usr-num.is-sum { color: #222; }
+.usr-num.is-tag { font-weight: 500; font-size: .8cqw; color: var(--usr-blue); }
+.usr-track { background: #dfdfdf; border-radius: 9px; }
+.usr-fill, .usr-handle { background: var(--usr-blue); }
+.usr-fill { border-radius: 9px; }
+.usr-off { background: #ffffff59; -webkit-backdrop-filter: grayscale(1); backdrop-filter: grayscale(1); transition: opacity 200ms ease; }
+.usr-gone { opacity: 0; }
+.usr-patch { transition: opacity 300ms ease; }
+.usr-equal { display: grid; place-items: center; border: 1px solid var(--usr-blue); border-radius: 4px; background: #f0faff; color: var(--usr-blue); font-size: 1.12cqw; transition: opacity 200ms ease; }
+.usr-table { border: 2px solid var(--text-accent); border-radius: 5px; opacity: 0; }
+.usr-table.is-hit { animation: usr-hit 1000ms ease-out; }
+@keyframes usr-hit { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
+.usr-ring { width: 3.2cqw; aspect-ratio: 1; margin: -1.6cqw; border-radius: 50%; background: var(--usr-blue); opacity: 0; }
+.usr-ring.is-hit { animation: usr-ring 520ms ease-out; }
+@keyframes usr-ring { from { opacity: .5; transform: scale(.3); } to { opacity: 0; transform: scale(1.2); } }
+.usr-cursor { left: 0; top: 0; width: 2.7cqw; opacity: 0; transition: opacity 250ms ease; filter: drop-shadow(0 2px 3px #0006); }
+.usr-cursor svg { position: static; display: block; width: 100%; transition: transform 120ms ease; transform-origin: 0 0; }
+.usr-cursor.is-on { opacity: 1; }
+.usr-cursor.is-down svg { transform: scale(.82); }
+
+.uni-sampling-redesign[data-step="2"] .usr-lit { opacity: 0; transition-delay: 0s, 350ms; }
+
+/* 02: the progress bar comes closer and moves through every stage */
+.usr-zoom { background: #fff; border-radius: 6px; visibility: hidden; transform-origin: 50% 0; transition: transform var(--usr-move), box-shadow 700ms ease, visibility 0s 700ms; }
+.uni-sampling-redesign[data-step="2"] .usr-zoom { visibility: visible; transform: translateY(12%) scale(1.35); box-shadow: 0 14px 30px -8px #10131c99; transition-delay: 400ms, 400ms, 350ms; }
+.usr-tab { --tint: #078ad600; background-image: linear-gradient(var(--tint), var(--tint)), var(--usr-image); background-repeat: no-repeat; background-blend-mode: color; clip-path: inset(1.5px); }
+.usr-tab.is-on { --tint: #078ad6; }
+.usr-tab:first-child { --tint: #888; filter: brightness(1.12); }
+.usr-tab:first-child.is-on { --tint: #0780; filter: none; }
+.usr-under { background: var(--usr-blue); transition: left 450ms cubic-bezier(.65, 0, .2, 1), width 450ms cubic-bezier(.65, 0, .2, 1); }
+
+/* The note being shown stays bright */
+.uni-sampling-redesign .cs-redesign-card { transition: border-color 400ms ease; cursor: default; }
+.uni-sampling-redesign .cs-redesign-card > :not(.cs-redesign-connector) { transition: opacity 400ms ease; }
+.uni-sampling-redesign[data-step] .cs-redesign-card:not(.is-active) { border-color: color-mix(in srgb, var(--text-accent) 35%, transparent); }
+.uni-sampling-redesign[data-step] .cs-redesign-card:not(.is-active) > :not(.cs-redesign-connector) { opacity: .5; }
+.uni-sampling-redesign .cs-redesign-card:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 4px; }
+.uni-sampling-redesign .cs-redesign-connector { z-index: 1; transition: width var(--usr-move), opacity 400ms ease; }
+.uni-sampling-redesign[data-step] .cs-redesign-card:not(.is-active) .cs-redesign-connector { opacity: .3; }
+.uni-sampling-redesign .uni-redesign-marker { transition: opacity 300ms ease; }
+.uni-sampling-redesign[data-step] .uni-redesign-marker { opacity: 0; }
+@media (width >= 1200px) {
+  .uni-survey .uni-sampling-redesign .cs-redesign-card-two.is-active .cs-redesign-connector { width: 10.6cqi; }
+}
+
+/* Phone: the screen stays in view while the notes scroll past it */
+@media (max-width: 767px) {
+  .uni-survey .uni-sampling-redesign .cs-redesign-layout { display: flex; flex-direction: column; }
+  .uni-survey .uni-sampling-redesign .cs-redesign-preview { position: sticky; top: var(--usr-top, 84px); z-index: 2; flex: none; box-shadow: 0 0 0 14px var(--background-default); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .usr *, .uni-sampling-redesign .cs-redesign-connector { transition: none !important; animation: none !important; }
+}
