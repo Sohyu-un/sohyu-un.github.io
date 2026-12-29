@@ -37,7 +37,7 @@
   </noscript>
   <link rel="stylesheet" href="css/uni-thumb.css?v=bdd326ae" />
   <script src="js/uni-thumb.js?v=f939083c" defer></script>
-  <link rel="stylesheet" href="css/sk-navigation.css?v=6ec0dd73" />
+  <link rel="stylesheet" href="css/sk-navigation.css?v=81c0cb99" />
   <script src="js/site-header.js?v=16a94a0b" defer></script>
   <script src="js/analytics.js?v=1735ed6a" defer></script>
   <link rel="stylesheet" href="css/spotlight-cursor.css?v=78800fff" />
@@ -3675,7 +3675,7 @@
         el('tn').classList.toggle('long', w.t.length > 12);
         el('tg').classList.remove('shown');
         parts.forEach(([id]) => el(id).textContent = '');
-        el('tg').textContent = w.soon ? 'Case study coming soon' : 'Open case study';   // Webex and Baund aren't written yet
+        el('tg').textContent = w.soon ? 'Case study coming soon' : w.ext ? 'Open prototype ↗' : 'Open case study';   // Webex and Baund aren't written yet
         el('tg').classList.toggle('soon', !!w.soon);
         if (!animate) { parts.forEach(([id, v]) => el(id).textContent = v); el('tg').classList.add('shown'); return; }
         let k = 0, n = 0;
