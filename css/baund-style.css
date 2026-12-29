@@ -1,0 +1,439 @@
+/* ========================================
+   Design Tokens
+======================================== */
+
+:root {
+  --color-text-primary: #1d1d1f;
+  --color-text-secondary: #6e6e73;
+
+  --color-surface-primary: #ffffff;
+  --color-surface-placeholder: #e9edf3;
+
+  --font-family-primary: "Switzer", sans-serif;
+  --font-family-mono: "IBM Plex Mono", monospace;
+
+  --layout-max-width: 1400px;
+  --grid-gap: 16px;
+}
+
+@import url("https://googleapis.com");
+
+.voc-quote {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+}
+/* ========================================
+   Reset
+======================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================================
+   Base Layout
+======================================== */
+
+body {
+  overflow-x: hidden;
+
+  background: var(--color-surface-primary, #ffffff);
+  color: var(--color-text-primary, #1d1d1f);
+  font-family: var(--font-family-primary, "Switzer", sans-serif);
+}
+
+.page {
+  width: min(calc(100% - 64px), var(--layout-max-width, 1400px));
+
+  margin-inline: auto;
+  padding-block: 0 80px;
+}
+
+.home-page {
+  --layout-max-width: 1080px;
+}
+
+/* ========================================
+   Header
+======================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-block: 12px;
+}
+
+.header.is-hidden-on-scroll:not(.is-menu-open):not(:has(:focus-visible)) {
+  transform: translateY(-12px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header {
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 260ms ease-out;
+  }
+
+  .header.is-hidden-on-scroll:not(.is-menu-open):not(:has(:focus-visible)) {
+    transition:
+      transform 240ms ease-in-out,
+      opacity 220ms ease-in;
+  }
+}
+
+.header::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: -1;
+
+  width: 100vw;
+
+  content: "";
+
+  background-color: rgba(255, 255, 255, 0.72);
+
+  transform: translateX(-50%);
+
+  transition:
+    bottom 300ms ease,
+    background-color 200ms ease,
+    backdrop-filter 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.header.is-scrolled::before {
+  background-color: rgba(255, 255, 255, 0.579);
+
+  -webkit-backdrop-filter: blur(30px);
+  backdrop-filter: blur(30px);
+
+  box-shadow: 0 1px 0 rgba(29, 29, 31, 0.08);
+}
+
+/* ========================================
+   Site Name
+======================================== */
+
+.site-name {
+  color: var(--color-text-primary, #1d1d1f);
+  font-family: var(--font-family-primary, "Switzer", sans-serif);
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 150%;
+  text-decoration: none;
+}
+
+/* ========================================
+   Navigation
+======================================== */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav a {
+  color: var(--color-text-secondary, #6e6e73);
+  font-family: var(--font-family-primary, "Switzer", sans-serif);
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 150%;
+  text-decoration: none;
+}
+.menu-button {
+  display: none;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-button {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-button i {
+  width: 44px;
+  height: 44px;
+
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.menu-button .icon-hamburger {
+  display: block;
+  background-image: url("../img/icon/menu.svg");
+}
+
+.menu-button .icon-close {
+  display: none;
+  background-image: url("../img/icon/close.svg");
+}
+
+.menu-button.is-open .icon-hamburger {
+  display: none;
+}
+
+.menu-button.is-open .icon-close {
+  display: block;
+}
+.menu-button.is-open .icon-hamburger {
+  display: none;
+}
+
+.menu-button.is-open .icon-close {
+  display: block;
+}
+/* ========================================
+   Home Hero
+======================================== */
+
+.hero {
+  margin-top: 40px;
+}
+
+.hero-title {
+  color: var(--color-text-primary, #1d1d1f);
+  font-family: var(--font-family-primary, "Switzer", sans-serif);
+  font-size: 50px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 150%;
+}
+
+.hero-intro,
+.hero-copy {
+  display: block;
+}
+
+.hero-copy {
+  max-width: 100%;
+}
+
+/* 기본 상태에서는 systems 뒤 줄바꿈 유지 */
+.after-break {
+  margin-left: 0;
+}
+
+/* 전체 Hero가 4줄 이상이면 systems 뒤 줄바꿈 제거 */
+.hero-title.use-natural-wrap .conditional-break {
+  display: none;
+}
+
+/* 줄바꿈 제거 시 단어 사이 공백 복구 */
+.hero-title.use-natural-wrap .after-break {
+  margin-left: 0.25em;
+}
+
+/* ========================================
+   Project Grid
+======================================== */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--grid-gap, 16px);
+  row-gap: 40px;
+
+  margin-top: 56px;
+}
+
+/* ========================================
+   Project Card
+======================================== */
+
+.project-link {
+  display: block;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-link:hover,
+.project-link:focus,
+.project-link:active,
+.project-link:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-media {
+  width: 100%;
+  aspect-ratio: 692 / 500;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--color-surface-placeholder, #e9edf3);
+}
+.project-media__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+.project-info {
+  margin-top: 16px;
+}
+
+/* ========================================
+   Project Card Typography
+======================================== */
+
+.project-title {
+  color: var(--color-text-primary, #1d1d1f);
+  font-family: var(--font-family-primary, "Switzer", sans-serif);
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+}
+
+.project-description {
+  margin-top: 8px;
+  color: var(--color-text-secondary, #6e6e73);
+  font-family: var(--font-family-mono, "IBM Plex Mono", monospace);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 150%;
+  letter-spacing: -0.4px;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal--image {
+  transform: translateY(28px) scale(0.98);
+  transition-duration: 850ms;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.scroll-reveal:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.scroll-reveal:nth-child(3) {
+  transition-delay: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal--image {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* ========================================
+   Temporary Responsive Layout
+======================================== */
+
+@media (max-width: 800px) {
+  .page {
+    width: min(calc(100% - 32px), var(--layout-max-width, 1400px));
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+
+    width: 100vw;
+    max-height: 0;
+    padding: 0 16px;
+
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+
+    transform: translateX(-50%);
+
+    transition:
+      max-height 300ms ease,
+      padding 300ms ease,
+      opacity 200ms ease,
+      visibility 200ms ease;
+  }
+
+  .nav.is-open {
+    max-height: 240px;
+    padding-block: 24px 24px;
+
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .header.is-menu-open::before {
+    bottom: -180px;
+
+    background-color: var(--color-surface-primary, #ffffff);
+
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+
+    box-shadow: 0 1px 0 rgba(29, 29, 31, 0.08);
+  }
+}
+.site-footer {
+  margin-top: 120px;
+  padding: 30px 0;
+  border-top: 1px solid #f4f4f5;
+  text-align: center;
+}
+.footer-text {
+  font-size: 0.85rem;
+  color: #888;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
