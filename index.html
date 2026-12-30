@@ -37,7 +37,7 @@
   </noscript>
   <link rel="stylesheet" href="css/uni-thumb.css?v=bdd326ae" />
   <script src="js/uni-thumb.js?v=f939083c" defer></script>
-  <link rel="stylesheet" href="css/sk-navigation.css?v=81c0cb99" />
+  <link rel="stylesheet" href="css/sk-navigation.css?v=0fc137fd" />
   <script src="js/site-header.js?v=16a94a0b" defer></script>
   <script src="js/analytics.js?v=1735ed6a" defer></script>
   <link rel="stylesheet" href="css/spotlight-cursor.css?v=78800fff" />
@@ -2364,6 +2364,18 @@
     @keyframes ubob { 50% { transform: translateY(-6px); } }
     @media (prefers-reduced-motion: reduce) { .w-ufo, .w-ufo .bob { animation: none; } .w-ufo { display: none; } }
     .w-lead { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 9; pointer-events: none; opacity: 0; filter: drop-shadow(0 0 4px rgba(207,234,242,.7)); }
+    /* hologram pad: a dormant pad on the floor under the card with a floating "?"; her headset lights it and the card rises out of it */
+    .w-holofx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 9; pointer-events: none; overflow: visible; }
+    .w-q.holo .w-cube { border-color: transparent; background: none; box-shadow: none; transition: none; animation: w-qhover 3.4s ease-in-out infinite;
+                        font-size: 46px; font-weight: 600; color: #fff; text-shadow: 0 0 4px #CFEAF2, 0 0 14px rgba(207,234,242,.8), 0 0 32px rgba(99,133,245,.7);
+                        background: radial-gradient(closest-side, rgba(99,133,245,.28), rgba(99,133,245,0));
+                        filter: drop-shadow(0 0 calc(6px + 10px * var(--qg, 0)) rgba(207,234,242,calc(.5 + .4 * var(--qg, 0)))); }
+    .w-q.holo { z-index: 8; }   /* above the scanlines and vignette (7), which greyed it out; still under the light (9) and the card (10) */
+    .w-q.holo .w-cube::before, .w-q.holo .w-cube::after { width: 14px; height: 14px; border-width: 1.5px; }
+    .w-q.holo .w-cube::before { border-right: 0; border-bottom: 0; } .w-q.holo .w-cube::after { border-left: 0; border-top: 0; }
+    @keyframes w-qhover { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-8px); opacity: .78; } }
+    .w-edge { position: absolute; left: 6px; right: 6px; top: 100%; z-index: 11; height: 1.5px; background: #CFEAF2; box-shadow: 0 0 6px rgba(207,234,242,.7); opacity: 0; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .w-q.holo .w-cube { animation: none; } }
 
     /* the SELENA screen wears the boot loader's marks: phosphor corners, the spinning globe, a few stars, scanlines */
     .w-deco { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; --ph: #CFEAF2; }
@@ -3023,6 +3035,7 @@
                 <div class="w-q" id="wQ"><div class="w-tag" id="wTag"></div><div class="w-cube"><span>?</span></div></div>
                 <div class="w-me" id="wMe"><i class="w-sh" id="wSh"></i><i class="w-holo w-walk" id="wWalk" role="img" aria-label="Hologram Selena"></i><i class="w-sweep"></i></div>
                 <svg class="w-lead" id="wLead" fill="none"><path id="wLeadP" stroke="#CFEAF2" stroke-width="1.2"/><circle id="wLeadC" r="3.5" fill="#CFEAF2"/></svg>
+                <svg class="w-holofx" id="wHolo" fill="none" aria-hidden="true"><defs><linearGradient id="wColG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#CFEAF2" stop-opacity=".2"/><stop offset=".6" stop-color="#6385F5" stop-opacity=".07"/><stop offset="1" stop-color="#6385F5" stop-opacity="0"/></linearGradient><radialGradient id="wPadRG"><stop offset="0" stop-color="#CFEAF2" stop-opacity=".38"/><stop offset=".6" stop-color="#6385F5" stop-opacity=".14"/><stop offset="1" stop-color="#6385F5" stop-opacity="0"/></radialGradient><linearGradient id="wBeamLG" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#CFEAF2" stop-opacity=".55"/><stop offset="1" stop-color="#6385F5" stop-opacity=".22"/></linearGradient><filter id="wBlur" filterUnits="userSpaceOnUse" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4"/></filter></defs><path id="wCol" fill="url(#wColG)"/><ellipse id="wPadG" fill="url(#wPadRG)"/><ellipse id="wPadO" stroke="#CFEAF2" stroke-width="1"/><ellipse id="wPadI" stroke="#6385F5" stroke-width="1.5"/><g id="wBeam"><path id="wBeamC" fill="url(#wBeamLG)" filter="url(#wBlur)"/><line id="wBeamH" stroke="#CFEAF2" stroke-width="5" stroke-linecap="round" stroke-opacity=".45" filter="url(#wBlur)"/><line id="wBeamL" stroke="#CFEAF2" stroke-width="1.4" stroke-linecap="round"/></g></svg>
                 <div id="wSpk"></div>
                 <div class="w-stage" id="wStage">
                   <article class="w-card" id="wCard">
@@ -3509,8 +3522,8 @@
         { t: 'Spatial Studies', href: 'xr.html', s: 'AR · VR', img: 'assets/xr/home-thumb.webp', background: 'assets/xr/home-thumb.jpg', cap: 'Designing beyond the screen', tag: '2026', note: 'Unity, Vuforia, and VRED' },
         { t: 'Uni Survey', href: 'Uni%20Survey.html', s: 'Survey platform', preview: 'uni-preview', background: 'img/uni_thumb.png', cap: 'One-stop survey platform', tag: '2022', note: 'Usability tested with 30+ people' },
         { t: 'Trellis', href: 'https://sohyu-un.github.io/Trellis/', ext: true, s: 'AI prototyping', img: 'img/Trellis_logo.svg', background: 'img/trellis_thumb.png', cap: 'Mentor-matching service', tag: 'School project', note: 'Two-week team project' },
-        { t: 'Baund', s: 'Short-form video', img: 'img/baund_thumb.png', cap: 'Short-form video app', tag: '2022—23', note: '30+ campaign assets a month', soon: true },
-      ];
+        { t: 'Baund', s: 'Short-form video', img: 'img/baund_thumb.png', cap: 'Short-form video app', tag: '2022—23', note: '30+ campaign assets a month', soon: true, hidden: true },
+      ].filter(w => !w.hidden);   // hidden works keep their page and files; they just don't show (or count) on the home
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const keys = document.getElementById('keys'), shot = document.getElementById('shot'), bg = document.getElementById('bg'), screen = document.getElementById('screen');
       const cap = document.getElementById('cap'), tag = document.getElementById('tag'), ch = document.getElementById('ch');
@@ -3824,8 +3837,8 @@
         return true;
       }
       // works: one gesture = one channel. About: the scene follows the scroll as it is, but it catches at
-      // SELENA, at each open card and at Contact — a new gesture is needed to go past one
-      const BARS = () => [(ZEND + AS) / 2, ...[0, 1, 2, 3].map(k => AL + (AE - AL) * (k + .74) / 4), ...[1, 2, 3].map(k => AL + (AE - AL) * (k + .004) / 4), CE + .012].sort((a, b) => a - b);   // + a catch at the foot of each staircase
+      // SELENA, at each "?" (she has stopped in front of it), at each open card and at Contact — a new gesture is needed to go past one
+      const BARS = () => [(ZEND + AS) / 2, ...[0, 1, 2, 3].map(k => AL + (AE - AL) * (k + .74) / 4), ...[0, 1, 2, 3].map(k => AL + (AE - AL) * (k + .32) / 4), ...[1, 2, 3].map(k => AL + (AE - AL) * (k + .004) / 4), CE + .012].sort((a, b) => a - b);   // + a catch at the foot of each staircase
       let holdAt = 0, held = false;
       addEventListener('wheel', e => {
         if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
@@ -3916,6 +3929,12 @@
         const spk = Array.from({ length: 14 }, () => { const i = document.createElement('i'); i.className = 'w-spk'; $('wSpk').append(i); return i; });
         const cl = x => Math.max(0, Math.min(1, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); }, lp = (a, b, t) => a + (b - a) * t;
         let tgt = 0, cur = 0, raf = 0, lastT = 0, runPh = 0, lastF = -1, active = -1, tsz = { w: 0, h: 0, d: 0 };
+        // hologram pad levels (all four cards): no block to jump at; her headset lights a pad and the card rises out of it
+        const HOLO = new Set([0, 1, 2, 3]), RISE = .43, PH_S = 1.6;   // RISE: level progress where the card starts to rise · PH_S: seconds the rise + settle take
+        const holoSvg = $('wHolo'), colP = $('wCol'), padG = $('wPadG'), padO = $('wPadO'), padI = $('wPadI'), beam = $('wBeam'), beamC = $('wBeamC'), beamLG = $('wBeamLG'), beamLines = [$('wBeamH'), $('wBeamL')];
+        const edge = document.createElement('i'); edge.className = 'w-edge'; stage.append(edge);
+        // once started, the rise plays out on its own clock (and back), so a fast or stopped scroll never leaves a half-made card
+        let ph = 0, phLv = -1, phBusy = false, phSnap = false;
         const walk = $('wWalk');
         const paint = f => { if (f === lastF || !sheet.naturalWidth) return; walk.style.backgroundPosition = `${f / 7 * 100}% 0`; lastF = f; };
         sheet.onload = () => { lastF = -1; };
@@ -4004,6 +4023,12 @@
           const pop = cl(intro / .16), move = sm((intro - .2) / .24);
           const g = Math.min(N - 1e-6, Math.max(0, (p - AL) / (AE - AL) * N)), level = Math.floor(g), q = g - level;
           content(level);
+          const fx = HOLO.has(level), phT = fx && q >= RISE ? 1 : 0;
+          if (level !== phLv || reduce || phSnap) { ph = phT; phLv = level; phSnap = false; }
+          else if (ph !== phT) ph = phT > ph ? Math.min(1, ph + dt / PH_S) : Math.max(0, ph - dt / PH_S);
+          phBusy = ph !== phT;
+          const rv = reduce ? ph : sm(ph / .62), settle = reduce ? ph : sm((ph - .68) / .32);   // card rise (bottom to top), then the light settles and the card tilts
+          qb.classList.toggle('holo', fx);
           T.jumpH = Math.min(95, h * .11);   // short screens jump lower, so the block never reaches the title
           const hIn = p < AL ? sm((intro - .8) / .2) : level === 0 ? 1 : sm(q / .06);
           $('wHead').style.opacity = String(hIn * (1 - sm((q - .38) / .12)));
@@ -4014,11 +4039,11 @@
           const bw = qb.offsetWidth, mw = me.offsetWidth, mhB = me.offsetHeight;
           const floorHit = level === 0 ? baseY : baseY - 4 * T.stepH - base(level) + cam;
           const bx = px + mw * .04 + (.625 - r) * T.travel - bw / 2;
-          const hitting = sm((q - HIT) / .02) * (1 - sm((q - HIT - .04) / .06)), bounce = -14 * hitting;
+          const hitting = fx ? 0 : sm((q - HIT) / .02) * (1 - sm((q - HIT - .04) / .06)), bounce = -14 * hitting;
           const qTop = floorHit - mhB * .97 - T.jumpH + 18 - bw;   // the hologram's head is at the very top of its image
-          qb.style.transform = `translate3d(${bx}px, ${qTop + bounce}px, 0)`; qb.style.opacity = p < AL ? '0' : '1'; qb.classList.toggle('used', q >= HIT);
+          qb.style.transform = `translate3d(${bx}px, ${qTop + bounce}px, 0)`; qb.style.opacity = p < AL ? '0' : '1'; qb.classList.toggle('used', !fx && q >= HIT);
           // jump + stair climb
-          const jt = cl((q - JB) / (JE - JB)), air = q > JB && q < JE, arc = air ? Math.pow(Math.sin(Math.PI * jt), 1.15) : 0;
+          const jt = cl((q - JB) / (JE - JB)), air = !fx && q > JB && q < JE, arc = air ? Math.pow(Math.sin(Math.PI * jt), 1.15) : 0;
           const H = T.stepH; let rise = 0, hop = 0;
           rise += base(level); if (level > 0) for (const k of T.climbAt) { rise += H * sm((r - (k - .075)) / .088); const ct = cl((r - (k - .075)) / .112); if (ct > 0 && ct < 1) hop += Math.pow(Math.sin(Math.PI * ct), 1.15) * 47; }
           const jh = arc * T.jumpH + hop + rise - cam;
@@ -4034,7 +4059,7 @@
           paint(p < AL ? (move > 0 && move < 1 ? (move < .5 ? JUMP : FALL) : pop < 1 ? JUMP : IDLE) : air ? (jt < .57 ? JUMP : FALL) : hop > 3 ? JUMP : running ? RUN[Math.floor(runPh) % RUN.length] : IDLE);
           // card: a helmet-HUD readout. a leader line shoots out of the block, the panel unfolds (a line, then the frame), then its slots fill in one by one
           const open1 = sm((q - .38) / .04), open2 = sm((q - .42) / .05), open3 = sm((q - .47) / .05), out = sm((q - HOLD) / .07);
-          $('wBarBox').style.opacity = String(1 - open1 * (1 - out));   // the card's own line says which card this is; the bar comes back when it flies to the slots
+          $('wBarBox').style.opacity = String(1 - (fx ? rv : open1) * (1 - out));   // the card's own line says which card this is; the bar comes back when it flies to the slots
           const sW = stage.offsetWidth, sH = stage.offsetHeight, wr = wld.getBoundingClientRect(), cX0 = stage.offsetLeft + sW * .5;
           const slR = slots[level].getBoundingClientRect(), slX = slR.left - wr.left + slR.width / 2, slY = slR.top - wr.top + slR.height / 2;
           // the open card stays on screen and, where it would sit under the card slots, below them (narrow windows)
@@ -4043,23 +4068,51 @@
           const under = cX0 + sW * fit / 2 > trL - 12;
           if (under) fit = Math.min(fit, (h - 70 - trB) / sH);
           const dX = cX0, dY0 = stage.offsetTop + sH * .5, dY = under ? Math.max(dY0, trB + (sH + sW * .053) * fit / 2) : dY0;
-          const on = p >= AL && p < AE && q >= .38 && out < .98;
+          const on = p >= AL && p < AE && (fx ? ph > 0 : q >= .38) && out < .98;
           stage.style.visibility = on ? 'visible' : 'hidden'; stage.style.opacity = '1';
-          stage.style.transform = `translate3d(${(slX - dX) * out}px, ${(dY - dY0) * (1 - out) + (slY - dY0) * out}px, 0) scale(${lp(fit, slR.width / sW, out)}) rotateZ(${-3 * open3 * (1 - out)}deg)`;
+          stage.style.transform = `translate3d(${(slX - dX) * out}px, ${(dY - dY0) * (1 - out) + (slY - dY0) * out}px, 0) scale(${lp(fit, slR.width / sW, out)}) rotateZ(${-3 * (fx ? settle : open3) * (1 - out)}deg)`;
           card.style.transform = 'none';
           const iy = 50 * (1 - open3), ix = 100 * (1 - open2);
-          card.style.clipPath = open3 >= 1 ? 'none' : `inset(calc(${iy}% - 1px) ${ix}% calc(${iy}% - 1px) 0)`;
+          card.style.clipPath = fx ? (rv >= 1 ? 'none' : `inset(${(1 - rv) * 100}% -40px -40px -40px)`) : open3 >= 1 ? 'none' : `inset(calc(${iy}% - 1px) ${ix}% calc(${iy}% - 1px) 0)`;
+          edge.style.top = `${(1 - rv) * 100}%`; edge.style.opacity = String(fx && !reduce && rv > 0 && rv < 1 ? Math.sin(Math.PI * rv) * 1.6 : 0);
           const fill = [...frontEl.querySelectorAll('.w-top, .w-title, .w-pic, .w-power, .w-rows > div, .w-foot')];
-          fill.forEach((el, k) => { const v = sm((q - (.51 + k * .014)) / .03); el.style.opacity = String(v); el.style.transform = `translateX(${(1 - v) * -16}px)`; if (el.classList.contains('w-pic')) el.style.clipPath = `inset(0 ${100 * (1 - v)}% 0 0)`; });
-          flash.style.opacity = String(.18 * Math.sin(Math.PI * cl((q - .47) / .06)));
-          shine.style.transform = `translateX(${lp(-90, 90, sm((q - .52) / .08))}%) rotate(9deg)`;
+          fill.forEach((el, k) => { const v = fx ? 1 : sm((q - (.51 + k * .014)) / .03); el.style.opacity = String(v); el.style.transform = `translateX(${(1 - v) * -16}px)`; if (el.classList.contains('w-pic')) el.style.clipPath = `inset(0 ${100 * (1 - v)}% 0 0)`; });
+          flash.style.opacity = String(fx ? 0 : .18 * Math.sin(Math.PI * cl((q - .47) / .06)));
+          shine.style.transform = `translateX(${fx ? -90 : lp(-90, 90, sm((q - .52) / .08))}%) rotate(9deg)`;
           cap.style.opacity = String(sm((q - .58) / .05) * (1 - sm(out / .3))); cap.style.transform = `translateY(${(1 - sm((q - .58) / .05)) * 10}px)`;
           // the leader line from the block to the panel's edge
           const ax = bx + bw, ay = qTop + bounce + bw / 2, ex = dX - sW * fit / 2, ey = dY - sH * fit / 2 + 70 * fit, lmx = ax + Math.max(30, Math.min(90, (ex - ax) * .35));
           leadP.setAttribute('d', `M${ax.toFixed(1)} ${ay.toFixed(1)}L${lmx.toFixed(1)} ${ey.toFixed(1)}H${ex.toFixed(1)}`);
           const LL = leadP.getTotalLength() || 1; leadP.style.strokeDasharray = `${LL}`; leadP.style.strokeDashoffset = `${LL * (1 - open1)}`;
-          lead.style.opacity = String(p >= AL && p < AE && q >= .38 ? (1 - out) * (q < .9 ? 1 : 0) : 0);
+          lead.style.opacity = String(!fx && p >= AL && p < AE && q >= .38 ? (1 - out) * (q < .9 ? 1 : 0) : 0);
           leadC.setAttribute('cx', ax.toFixed(1)); leadC.setAttribute('cy', ay.toFixed(1));
+          // hologram pad: it rides in with the floor like the block did, and stops under the card when she stops
+          const holoOn = fx && p >= AL && p < AE;
+          holoSvg.style.opacity = holoOn ? '1' : '0';
+          if (holoOn) {
+            const cardH = sH * fit, cTop = dY - cardH / 2, cBot = dY + cardH / 2, padX = dX + (.625 - r) * T.travel, padY = floorHit;
+            const rx = Math.min(92, sW * fit * .24), ry = rx * .13, padOff = sm((q - .86) / .04);
+            const padOn = reduce ? 0 : sm((q - .38) / .04) * (1 - padOff);
+            [[padO, rx, ry, .32 + .6 * padOn], [padI, rx * .66, ry * .66, .28 + .62 * padOn], [padG, rx * 1.25, ry * 2.6, .95 * padOn]].forEach(([e, x, y, o]) => {
+              e.setAttribute('cx', padX.toFixed(1)); e.setAttribute('cy', padY.toFixed(1)); e.setAttribute('rx', x.toFixed(1)); e.setAttribute('ry', y.toFixed(1)); e.style.opacity = String(o * (1 - padOff * .7)); });
+            // the "?" floats over the pad: it brightens when the pad comes on, lifts a little and is gone as the card starts to rise
+            const qGlow = reduce ? 0 : sm((q - .38) / .02), qFade = reduce ? ph : Math.max(sm((q - .40) / .03), ph > 0 ? 1 : 0);
+            qb.style.transform = `translate3d(${(padX - bw / 2).toFixed(1)}px, ${(padY - bw - 64 - 18 * qFade * (reduce ? 0 : 1)).toFixed(1)}px, 0)`;
+            qb.style.opacity = String(1 - qFade); qb.style.setProperty('--qg', qGlow.toFixed(3));
+            // a soft column of light that widens as it rises to the card's top edge; after the card is made only a trace stays
+            const colK = reduce ? 0 : sm((q - .39) / .06) * (1 - padOff), tw = lp(rx, sW * fit * .56, colK), yT = lp(padY, cTop, colK);
+            colP.setAttribute('d', `M${(padX - rx).toFixed(1)} ${padY.toFixed(1)}L${(padX + rx).toFixed(1)} ${padY.toFixed(1)}L${(padX + tw).toFixed(1)} ${yT.toFixed(1)}L${(padX - tw).toFixed(1)} ${yT.toFixed(1)}Z`);
+            colP.style.opacity = String(colK * (1 - .85 * settle));
+            // a thin light from the front of her headset: out to the pad, then up the card with the rising edge, off once the card is made
+            const mr = me.getBoundingClientRect(), hx = mr.left - wr.left + mr.width * .81, hy = mr.top - wr.top + mr.height * .22;
+            const eY = cBot - rv * cardH, onCard = sm((padY - eY) / 60), bK = reduce ? 0 : sm((q - .34) / .04), ex = lp(padX, dX - sW * fit / 2 + 8, onCard), ey = Math.min(padY, eY);   // once the edge is above the pad, the light meets the edge at the card's near side
+            // a light, not a line: a bright core with a soft halo, inside a faint cone that widens toward where it lands
+            const bx2 = lp(hx, ex, bK), by2 = lp(hy, ey, bK), bl = Math.hypot(bx2 - hx, by2 - hy) || 1, nx = -(by2 - hy) / bl, ny = (bx2 - hx) / bl, w0 = 1.5, w1 = 4 + 12 * bK;
+            beamLines.forEach(e => { e.setAttribute('x1', hx.toFixed(1)); e.setAttribute('y1', hy.toFixed(1)); e.setAttribute('x2', bx2.toFixed(1)); e.setAttribute('y2', by2.toFixed(1)); });
+            [['x1', hx], ['y1', hy], ['x2', bx2], ['y2', by2]].forEach(([k, v]) => beamLG.setAttribute(k, v.toFixed(1)));
+            beamC.setAttribute('d', `M${(hx + nx * w0).toFixed(1)} ${(hy + ny * w0).toFixed(1)}L${(bx2 + nx * w1).toFixed(1)} ${(by2 + ny * w1).toFixed(1)}L${(bx2 - nx * w1).toFixed(1)} ${(by2 - ny * w1).toFixed(1)}L${(hx - nx * w0).toFixed(1)} ${(hy - ny * w0).toFixed(1)}Z`);
+            beam.style.opacity = String(bK > 0 ? .85 * (1 - settle) * (1 - padOff) : 0);
+          } else qb.style.removeProperty('--qg');
           // sparks: a puff when she pops in, a ring when the block is hit
           const popS = p < AL ? Math.sin(Math.PI * cl(pop / .9)) : 0, hitS = Math.sin(Math.PI * cl((q - HIT) / .06));
           const srcX = bx + bw * .5, srcY = qTop + bounce - 6;
@@ -4067,7 +4120,7 @@
             const a = i / spk.length * Math.PI * 2 + i * .3, j = .7 + (i % 4) * .14;
             let x, y, o;
             if (p < AL) { x = w / 2 + Math.cos(a) * (40 + 60 * pop) * j; y = feet0 - mh * .55 + Math.sin(a) * (34 + 50 * pop) * j; o = popS; }
-            else { x = srcX + Math.cos(a) * (20 + 40 * cl((q - HIT) / .06)) * j; y = srcY + 30 + Math.sin(a) * (18 + 30 * cl((q - HIT) / .06)) * j; o = q >= HIT && q < .5 ? hitS : 0; }
+            else { x = srcX + Math.cos(a) * (20 + 40 * cl((q - HIT) / .06)) * j; y = srcY + 30 + Math.sin(a) * (18 + 30 * cl((q - HIT) / .06)) * j; o = !fx && q >= HIT && q < .5 ? hitS : 0; }
             el.style.transform = `translate3d(${x}px, ${y}px, 0)`; el.style.opacity = String(Math.max(0, o) * (i % 3 ? 1 : .7));
           });
           slots.forEach((el, i) => el.classList.toggle('got', i < level || (i === level && out >= .98) || p >= AE));
@@ -4084,11 +4137,13 @@
           const navH = navEl.offsetHeight, endH = endEl.offsetHeight;
           // Leave room below Contact and enough width for the cards to expand on the next scroll.
           // tablet portrait (where a row of four gets tiny): big cards in a row from the left edge; scrolling on slides the row along
-          const sc4 = Math.min(1, (h - navH - endH - 90) / 699, .86 * (w - 124) / (404 * 4)), swipe = Math.min(1, (h - navH - endH - 94) / (2 * 644), (w - 62) / 2 / 404) > sc4;
-          const sc = swipe ? Math.min(1.3, .7 * w / 404, (h - navH - endH - 100) / 644) : sc4, gap = swipe ? 20 : Math.min(30, (w - 48 - 4 * 404 * sc) / 3);
+          const fitH = Math.min(1, (h - navH - endH - 90) / 699), sc4w = Math.min(fitH, .86 * (w - 124) / (404 * 4)), tall = Math.min(1, (h - navH - endH - 94) / (2 * 644), (w - 62) / 2 / 404) > sc4w;
+          // desktop: the cards keep their height-fitted size however narrow the window gets, so the text stays readable; a row too wide for the window slides along instead
+          const sc4 = innerWidth > 640 && !tall ? fitH : sc4w, swipe = tall || (innerWidth > 640 && 4 * 404 * sc4 + 3 * 20 > w - 48);
+          const sc = tall ? Math.min(1.3, .7 * w / 404, (h - navH - endH - 100) / 644) : sc4, gap = swipe ? 20 : Math.min(30, (w - 48 - 4 * 404 * sc) / 3);
           const cw = 404 * sc, chh = 644 * sc, top0 = swipe ? navH + Math.max(8, (h - navH - (endH + 60 + chh + 12)) / 2) : navH + Math.max(28, (h - navH - (endH + 56 + chh + 30)) / 2) - 12, x0 = swipe ? 32 : (w - (4 * cw + 3 * gap)) / 2;
           // past the Contact me stop: Contact me rises away and the four cards grow to fill the screen
-          const u = sm((p - PCT) / (1 - PCT - .004)), gap2 = 20, sc2 = Math.max(sc, swipe ? Math.min(1.3, .7 * w / 404, (h - navH - 40) / 644) : Math.min(1, (w - 64 - 3 * gap2) / 4 / 404, (h - navH - 56) / 644));
+          const u = sm((p - PCT) / (1 - PCT - .004)), gap2 = 20, sc2 = Math.max(sc, tall ? Math.min(1.3, .7 * w / 404, (h - navH - 40) / 644) : Math.min(1, (w - 64 - 3 * gap2) / 4 / 404, (h - navH - 56) / 644));
           const cw2 = 404 * sc2, ch2 = 644 * sc2, x2 = swipe ? 32 - u * Math.max(0, 4 * cw2 + 3 * gap2 - (w - 64)) : (w - (4 * cw2 + 3 * gap2)) / 2, y2 = navH + Math.max(swipe ? 12 : 20, (h - navH - ch2) / 2);
           endEl.style.top = (top0 + 42 - (endH + 140) * u) + 'px'; endEl.style.opacity = String(sm((t - .55) / .35) * (1 - sm(u / .6))); endEl.inert = t <= .75 || u > .3; endEl.style.pointerEvents = t > .75 && u <= .3 ? 'auto' : 'none';
           fcs.forEach((el, i) => {
@@ -4104,10 +4159,10 @@
           const dt = lastT ? (t - lastT) / 1000 : 0; lastT = t;
           cur += (tgt - cur) * (reduce ? 1 : .14); if (Math.abs(tgt - cur) < .00004) cur = tgt;
           draw(cur, dt);
-          if (cur !== tgt) raf = requestAnimationFrame(loop); else { raf = 0; lastT = 0; draw(cur, 0); }
+          if (cur !== tgt || phBusy) raf = requestAnimationFrame(loop); else { raf = 0; lastT = 0; draw(cur, 0); }
         }
         return {
-          snap() { if (raf) cancelAnimationFrame(raf); raf = 0; lastT = 0; cur = tgt; if (cur >= AS - .01) draw(cur, 0); },   // land on the target frame without animating there
+          snap() { if (raf) cancelAnimationFrame(raf); raf = 0; lastT = 0; cur = tgt; phSnap = true; if (cur >= AS - .01) draw(cur, 0); },   // land on the target frame without animating there
           set(p) {
             if (zoom >= 0 && Math.abs(p - zoomP) > .004) zoomTo(-1);   // scrolling away puts the card back
             // arcade attract line under SELENA: on once the screen has grown, gone just before she pops out in the same spot
