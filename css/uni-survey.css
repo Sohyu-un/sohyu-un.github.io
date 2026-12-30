@@ -14,7 +14,15 @@
 .uni-survey .uni-sampling-redesign .usr { overflow: hidden; }
 /* Round the screenshot itself to the same inner corner (clipped only by the rounded frame, its corner edge renders dark over the stroke),
    and fill the frame with its own colour so no sub-pixel seam shows the dark page. */
-.uni-survey :is(.uni-home-redesign, .uni-sampling-redesign) .cs-redesign-preview { background: var(--text-primary); }
+.uni-survey :is(.uni-home-redesign, .uni-sampling-redesign) .cs-redesign-preview { background: var(--frame); }
+/* The frame dims with the screen: while a motion step darkens the mockup, a full-white stroke would stand out around it. */
+.uni-survey :is(.uni-home-redesign, .uni-sampling-redesign, .uni-results-redesign) .cs-redesign-preview {
+  --frame: var(--text-primary);
+  border-color: var(--frame);
+  transition: border-color 500ms ease, background-color 500ms ease;
+}
+.uni-survey :is(.uni-home-redesign, .uni-sampling-redesign)[data-step] .cs-redesign-preview { --frame: color-mix(in srgb, var(--text-primary) 38%, #10131c); }
+.uni-survey .uni-results-preview:has(.urm-dim[style*="visibility: visible"]) { --frame: color-mix(in srgb, var(--text-primary) 28%, #10131c); transition-duration: 1s; }
 .uni-survey :is(.uni-home-redesign, .uni-sampling-redesign) .cs-redesign-preview img { border-radius: calc(var(--space-3) - 5px); }
 .uni-survey .project-introduction {
   padding-block: var(--cs-section-space);
@@ -435,7 +443,7 @@
   width: min(100%, 715px);
   margin: 0 auto;
   aspect-ratio: auto;
-  border: 5px solid var(--text-primary);
+  border: 5px solid var(--frame, var(--text-primary));
   border-radius: var(--space-3);
 }
 .uni-survey :is(.uni-home-redesign, .uni-sampling-redesign) .cs-redesign-preview img {
@@ -564,7 +572,7 @@
   width: min(100%, 961px);
   margin: 0 auto;
   aspect-ratio: auto;
-  border: 5px solid var(--text-primary);
+  border: 5px solid var(--frame, var(--text-primary));
   border-radius: var(--space-3);
 }
 .uni-survey .uni-results-redesign .cs-redesign-preview > img {
