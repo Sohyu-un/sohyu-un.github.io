@@ -15,6 +15,8 @@
 
 .sk-site-header {
   background: var(--sk-header-bg);
+  -webkit-font-smoothing: antialiased;   /* same glyph weight as the home header, whose body is antialiased */
+  -moz-osx-font-smoothing: grayscale;
   border-bottom: 1px solid rgba(240, 241, 234, .08);
 }
 .header.sk-site-header {
